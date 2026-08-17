@@ -1,0 +1,29 @@
+# Capture Kit — robots
+# Advisory only. See /robots.md
+
+User-agent: GPTBot
+Allow: /llms.txt
+Allow: /llms.md
+Allow: /skills/
+Disallow: /
+
+User-agent: ClaudeBot
+Allow: /llms.txt
+Allow: /llms.md
+Allow: /skills/
+Disallow: /
+
+User-agent: Google-Extended
+Allow: /llms.txt
+Allow: /llms.md
+Allow: /skills/
+Disallow: /
+
+User-agent: Applebot-Extended
+Allow: /llms.txt
+Allow: /llms.md
+Allow: /skills/
+Disallow: /
+
+User-agent: *
+Disallow: /

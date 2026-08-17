@@ -413,6 +413,10 @@ export function App() {
         <p className="sub">Product updates</p>
         <ul className="notice">
           <li>
+            <strong>0.4.0</strong> — Phase 3: CLI (open/file/batch/skill/auth),
+            Cursor/Claude deeplinks, publish-ready packages, llms/robots.
+          </li>
+          <li>
             <strong>0.3.0</strong> — Framework DX: Vite / Next / React helpers,
             Alt+Shift+C, five stack guides.
           </li>
@@ -429,6 +433,11 @@ export function App() {
 
       <footer className="footer">
         <span>© Capture Kit. All rights reserved.</span>
+        <span>
+          Soft crawl policy:{" "}
+          <a href="/robots.md">robots.md</a> ·{" "}
+          <a href="/llms.txt">llms.txt</a> (advisory — not DRM)
+        </span>
         <span>
           <a
             href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"

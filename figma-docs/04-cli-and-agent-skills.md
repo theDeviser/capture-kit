@@ -85,5 +85,7 @@ CLI is **P1** in functional priority (master §9.4), scheduled in **Phase 3** (m
 - Auth flow details for `capture auth` (OAuth app vs reuse client tokens): **OPEN — not yet specified**.  
 - Batch resume artifact format and concurrency limits: **OPEN — not yet specified**.  
 - Whether CLI lives in same npm package as UI or `@canvaskit/capture` vs separate bin package: tied to publish-scope decision — [10-roadmap-and-open-decisions.md](10-roadmap-and-open-decisions.md) §17 #3.  
-- Skill file locations (user vs project): **OPEN — not yet specified**.  
+- Skill file locations (user vs project): **defaults:** `--project` → `.cursor/skills` / `.claude/skills`; `--global` → `~/` equivalents.  
 - Kit journey agent tools vs Mode B file path: do not invent Figma MCP vault-blob import — [11](11-journey-clipboard-vault.md).
+
+**Phase 3 implementation note:** `@canvaskit/cli` ships `auth` (token file / env), `skill install`, `open`, `file`, `batch` (manifest / sitemap / routes + resume). Full Figma OAuth client registration remains deferred.

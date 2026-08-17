@@ -14,12 +14,25 @@ Capture Kit orchestrates [Figma Code to Canvas](https://developers.figma.com/doc
 
 ## Install
 
-Package name (current): `@canvaskit/capture`
+Package name (current / temporary): `@canvaskit/capture`
+
+This monorepo uses **pnpm** to build and link workspaces. Packages still publish to the **npm registry** — end users can install with either:
 
 ```bash
+npm i -D @canvaskit/capture
+# or
 pnpm add -D @canvaskit/capture
-# or: npm i -D @canvaskit/capture
 ```
+
+CLI (Phase 3):
+
+```bash
+npm i -D @canvaskit/cli playwright
+npx playwright install chromium
+npx canvaskit --help
+```
+
+Publish is **deferred** until the final package name is decided. Maintainers: `pnpm publish:dry` from the repo root.
 
 ```ts
 // Dev entry (Vite / React / Vue / etc.)

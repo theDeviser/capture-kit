@@ -1,8 +1,14 @@
-# `@canvaskit/capture`
+# @canvaskit/capture
 
-Publishable npm kit: floating capture UI + `/auto` entry.
+Floating UI kit — capture live web UI into editable Figma layers (orchestrates Figma Code to Canvas).
 
-- **Owning PRD:** [figma-docs/02-npm-kit.md](../../figma-docs/02-npm-kit.md)
-- **Status:** Phase 0 — implemented (`initCapture`, `captureNow`, `destroy`, `/auto`)
-- **PACKAGE_NAME:** temporary `@canvaskit/capture` — rename when human provides final npm name (see `src/packageName.ts`)
-- **Phase 1 later:** Vite / Next / React helper packages
+```bash
+npm i -D @canvaskit/capture
+# or: pnpm add -D @canvaskit/capture
+```
+
+```ts
+import "@canvaskit/capture/auto";
+```
+
+**Status:** publish-ready; package name temporary until brand decision. See root README.

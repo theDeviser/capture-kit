@@ -19,11 +19,20 @@
     }
   },
   "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theDeviser/capture-kit.git",
+    "directory": "packages/next"
+  },
   "peerDependencies": {
     "next": ">=14",
     "react": ">=18",

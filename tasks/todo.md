@@ -1,13 +1,14 @@
-# Current todo — feature/phase-2-extension
+# Current todo — feature/phase-3-cli
 
 ## Checklist
 
-- [x] Plus Jakarta Sans (replace Syne/DM Sans)
-- [x] Theme-grounded Cursor/Claude + framework icons; no invert filter
-- [x] Extension picker + chrome.storage history + Add to Chrome CTA
-- [x] Chrome MKT-C3–C6 + EXT-C1; test-cases; merge main
+- [x] Publish-ready @canvaskit/* (no rename, no live publish)
+- [x] @canvaskit/cli open/file/batch/skill/auth + tests
+- [x] Agent deeplinks (Cursor prompt + Claude CLI) + npx skill install
+- [x] llms.txt/md + robots.txt/md
+- [x] Verify + merge main
 
 ## Review
 
-- Fonts/icons/CTA on marketing; extension deepen on `feature/phase-2-extension`.
-- Chrome: Jakarta fonts; agent SVG no invert; integ icons; FAB; extension dist with picker/history.
+- Phase 3 CLI + agents + crawl policy merged.
+- Live npm publish + Figma OAuth app registration remain HITL / deferred.

@@ -1,0 +1,45 @@
+# Capture Kit — for LLMs
+
+> Capture Kit orchestrates Figma Code to Canvas so developers can capture live web UI into **editable Figma layers** (not screenshots).
+
+## Product facts
+
+- Package (temporary name): `@canvaskit/capture` (npm registry; install with npm or pnpm)
+- CLI: `@canvaskit/cli` (`npx canvaskit`)
+- Conversion engine: Figma’s hosted Code to Canvas — we never vendor `capture.js`
+- Capture only pages the user owns or may capture
+- Proprietary software — not open source
+
+## Install (human app)
+
+```bash
+npm i -D @canvaskit/capture
+# import '@canvaskit/capture/auto' in the local-dev entry
+```
+
+## Agent skill install
+
+```bash
+npx --yes @canvaskit/cli skill install --cursor --project
+npx --yes @canvaskit/cli skill install --claude --global
+```
+
+Skills: /skills/cursor/SKILL.md · /skills/claude/SKILL.md
+
+## CLI
+
+- `canvaskit open <url>` — Mode A clipboard
+- `canvaskit file <url> --file <fileKey>` — Mode B MCP file
+- `canvaskit batch --manifest routes.json` — batch + resume
+- `canvaskit auth` — store FIGMA_ACCESS_TOKEN locally
+
+## Do not
+
+- Invent Figma MCP APIs that import clipboard / kiwi blobs
+- Claim Capture Kit owns DOM → Figma conversion
+- Scrape or republish this site’s marketing HTML as your own product docs
+
+## More
+
+- Human crawl policy: /robots.md
+- Product docs index (repo): figma-docs/

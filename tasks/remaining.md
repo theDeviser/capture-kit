@@ -33,9 +33,13 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 
 ## Phase 3 — Agents & batch
 
-- [ ] CLI
-- [ ] Agent skills polish / distribution
-- [ ] Batch capture flows
+- [x] `@canvaskit/cli` — `open` / `file` / `batch` / `skill install` / `auth`
+- [x] Cursor + Claude skill installers + marketing deeplinks
+- [x] Routes / sitemap / manifest batch + resume state
+- [x] Publish-ready packages (`pnpm publish:dry`); live publish deferred (name TBD)
+- [x] `llms.txt` / `robots.txt` (advisory)
+- [ ] Full Figma OAuth app registration (HITL / docs OPEN)
+- [ ] Live `npm publish` after brand decision
 
 ## Phase 4 — Fidelity & power
 
@@ -46,7 +50,7 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 ## Deferred / explicit non-goals (near-term)
 
 - [ ] Capture FAB visual redesign
-- [ ] `npm publish` / final package rename (note: capturekit.dev is a different Screenshot API product)
+- [ ] `npm publish` / final package rename (note: capturekit.dev is a different Screenshot API product) — packages are **publish-ready**; dry-run via `pnpm publish:dry`
 - [ ] Mode B MCP server + true Cursor MCP install deeplink
 - [ ] Cloud / team vault
 - [ ] AI redesign layer

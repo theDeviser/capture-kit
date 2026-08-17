@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { PACKAGE_NAME } from "@canvaskit/capture";
 import { ClaudeIcon, CursorIcon } from "./icons";
 
@@ -8,16 +8,54 @@ OR call initCapture() from '${PACKAGE_NAME}'.
 Confirm the capture button appears on localhost and can capture
 entire screen or a selected element for paste into Figma.`;
 
-const getCursorSteps = (origin: string) => `Capture Kit — add to Cursor
+const NPX_CURSOR =
+  "npx --yes @canvaskit/cli skill install --cursor --project";
+const NPX_CLAUDE =
+  "npx --yes @canvaskit/cli skill install --claude --global";
 
-1. Create .cursor/skills/capture-kit/SKILL.md in your project (or user skills folder).
-2. Paste the skill contents from ${origin}/skills/cursor/SKILL.md (also copied to your clipboard with this action).
-3. In chat, ask Cursor to wire Capture Kit using the skill.
-4. Or paste this prompt:
+export function cursorInstallPrompt(): string {
+  return [
+    "Install Capture Kit into this project for Cursor.",
+    "",
+    "1. Run this in the project root (installs the Cursor skill):",
+    `   ${NPX_CURSOR}`,
+    "",
+    "2. Then wire the npm kit:",
+    AGENT_PROMPT,
+    "",
+    "3. Confirm the floating capture control on localhost, then paste into Figma.",
+    "Never vendor Figma capture.js.",
+  ].join("\n");
+}
 
-${AGENT_PROMPT}`;
+export function claudeInstallPrompt(): string {
+  return [
+    "Install Capture Kit for Claude Code.",
+    "",
+    "1. Run:",
+    `   ${NPX_CLAUDE}`,
+    "",
+    "2. Verify the skill appears (e.g. /capture-kit), then wire the app:",
+    AGENT_PROMPT,
+    "",
+    "Never vendor Figma capture.js. Prefer development-only imports.",
+  ].join("\n");
+}
 
-function claudeDeeplink(prompt: string): string {
+/** https://cursor.com/link/prompt — opens Cursor with a confirmable prompt */
+export function cursorPromptWebLink(text: string): string {
+  const url = new URL("https://cursor.com/link/prompt");
+  url.searchParams.set("text", text);
+  return url.toString();
+}
+
+export function cursorPromptAppLink(text: string): string {
+  const url = new URL("cursor://anysphere.cursor-deeplink/prompt");
+  url.searchParams.set("text", text);
+  return url.toString();
+}
+
+export function claudeDeeplink(prompt: string): string {
   return `claude-cli://open?q=${encodeURIComponent(prompt)}`;
 }
 
@@ -29,22 +67,6 @@ export function AgentInstallButtons({ compact = false }: Props) {
   const titleId = useId();
   const [modal, setModal] = useState<"cursor" | "claude" | null>(null);
   const [copied, setCopied] = useState(false);
-  const [skillText, setSkillText] = useState<string>("");
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/skills/cursor/SKILL.md")
-      .then((r) => r.text())
-      .then((t) => {
-        if (!cancelled) setSkillText(t);
-      })
-      .catch(() => {
-        if (!cancelled) setSkillText(AGENT_PROMPT);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const copyAll = async (text: string) => {
     await navigator.clipboard.writeText(text);
@@ -52,20 +74,22 @@ export function AgentInstallButtons({ compact = false }: Props) {
     window.setTimeout(() => setCopied(false), 1800);
   };
 
-  const onCursor = async () => {
-    const origin = window.location.origin;
-    const payload = `${skillText}\n\n---\n\n${getCursorSteps(origin)}`;
-    await copyAll(payload);
+  const onCursor = () => {
+    const prompt = cursorInstallPrompt();
+    // Prefer web link (works from browser → Cursor), then app scheme.
+    const web = cursorPromptWebLink(prompt);
+    window.open(web, "_blank", "noopener,noreferrer");
+    // Also fire protocol handler for environments that support it.
+    window.setTimeout(() => {
+      window.location.href = cursorPromptAppLink(prompt);
+    }, 400);
     setModal("cursor");
   };
 
-  const onClaude = async () => {
-    const prompt = `${AGENT_PROMPT}\n\nAlso save the Capture Kit skill from this site's /skills/claude/SKILL.md into ~/.claude/skills/capture-kit/SKILL.md or .claude/skills/capture-kit/SKILL.md.`;
-    await copyAll(prompt);
+  const onClaude = () => {
+    const prompt = claudeInstallPrompt();
+    window.location.href = claudeDeeplink(prompt);
     setModal("claude");
-    const href = claudeDeeplink(prompt);
-    // Attempt deeplink; browsers that block custom schemes still have the modal fallback.
-    window.location.href = href;
   };
 
   return (
@@ -74,7 +98,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
         <button
           type="button"
           className="agent-btn agent-btn-cursor"
-          onClick={() => void onCursor()}
+          onClick={onCursor}
           aria-haspopup="dialog"
         >
           <CursorIcon size={16} className="agent-btn-icon" />
@@ -83,7 +107,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
         <button
           type="button"
           className="agent-btn agent-btn-claude"
-          onClick={() => void onClaude()}
+          onClick={onClaude}
           aria-haspopup="dialog"
         >
           <ClaudeIcon size={16} className="agent-btn-icon" />
@@ -110,34 +134,44 @@ export function AgentInstallButtons({ compact = false }: Props) {
             {modal === "cursor" ? (
               <ol>
                 <li>
-                  Skill + prompt {copied ? "copied" : "ready"} — paste into{" "}
-                  <code>.cursor/skills/capture-kit/SKILL.md</code>
+                  We opened Cursor with a pre-filled install prompt — review and
+                  confirm in the IDE
                 </li>
                 <li>
-                  Or download{" "}
+                  Or run: <code>{NPX_CURSOR}</code>
+                </li>
+                <li>
+                  Skill file:{" "}
                   <a href="/skills/cursor/SKILL.md" download>
-                    SKILL.md
+                    download SKILL.md
                   </a>
                 </li>
-                <li>Ask Cursor in chat to install Capture Kit using the skill</li>
               </ol>
             ) : (
               <ol>
                 <li>
-                  We opened <code>claude-cli://</code> with a pre-filled install
-                  prompt (press Enter in Claude Code after reviewing it)
+                  We opened <code>claude-cli://</code> with an install prompt —
+                  press Enter in Claude Code after reviewing it
                 </li>
                 <li>
-                  If nothing opened, copy the prompt (already on clipboard) or
-                  paste this link into your browser address bar:
+                  Or run: <code>{NPX_CLAUDE}</code>
+                </li>
+                <li>
+                  Skill file:{" "}
+                  <a href="/skills/claude/SKILL.md" download>
+                    download SKILL.md
+                  </a>
                 </li>
               </ol>
             )}
             {modal === "claude" && (
               <pre className="pre agent-modal-pre">
-                {claudeDeeplink(
-                  `${AGENT_PROMPT}\n\nAlso save the Capture Kit skill from this site's /skills/claude/SKILL.md into ~/.claude/skills/capture-kit/SKILL.md.`,
-                )}
+                {claudeDeeplink(claudeInstallPrompt())}
+              </pre>
+            )}
+            {modal === "cursor" && (
+              <pre className="pre agent-modal-pre">
+                {cursorPromptWebLink(cursorInstallPrompt())}
               </pre>
             )}
             <div className="agent-modal-actions">
@@ -154,12 +188,12 @@ export function AgentInstallButtons({ compact = false }: Props) {
                 onClick={() =>
                   void copyAll(
                     modal === "cursor"
-                      ? `${skillText}\n\n${AGENT_PROMPT}`
-                      : AGENT_PROMPT,
+                      ? `${NPX_CURSOR}\n\n${cursorInstallPrompt()}`
+                      : `${NPX_CLAUDE}\n\n${claudeInstallPrompt()}`,
                   )
                 }
               >
-                {copied ? "Copied" : "Copy again"}
+                {copied ? "Copied" : "Copy npx + prompt"}
               </button>
             </div>
           </div>

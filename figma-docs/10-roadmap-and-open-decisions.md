@@ -146,7 +146,7 @@ From master §17:
 |---|----------|-------------------|
 | 1 | Primary conversion for extension: Strategy A only vs A+B in v1? | [03-browser-extension.md](03-browser-extension.md) |
 | 2 | Brand name + domain for marketing site? | [05-marketing-docs-site.md](05-marketing-docs-site.md), [09-legal-trust-responsible-use.md](09-legal-trust-responsible-use.md) |
-| 3 | Publish scope: `@canvaskit/*` monorepo vs single package first? | This doc + [02](02-npm-kit.md) / [07](07-architecture-and-api-contracts.md) |
+| 3 | Publish scope: `@canvaskit/*` monorepo vs single package first? | This doc + [02](02-npm-kit.md) / [07](07-architecture-and-api-contracts.md) — **working default:** monorepo packages publish-ready; CLI is `@canvaskit/cli`; live publish deferred |
 | 4 | Hotkey default: none vs Alt/Option+Shift+C? | [02-npm-kit.md](02-npm-kit.md) |
 | 5 | Ship Next plugin before or after Vite plugin? | [02-npm-kit.md](02-npm-kit.md) |
 
@@ -162,7 +162,7 @@ From master §17:
 
 - Allowlist / `initCapture` option schema: **OPEN — not yet specified** ([01](01-core-capture-engine.md), [02](02-npm-kit.md))  
 - Event payload shapes: **OPEN — not yet specified** ([01](01-core-capture-engine.md))  
-- CLI auth/batch/manifest schemas: **OPEN — not yet specified** ([04](04-cli-and-agent-skills.md))  
+- CLI auth/batch/manifest schemas: **defaults shipped in Phase 3** (`~/.canvaskit/credentials.json`, `batch-state.json`, `{ routes: [{ url }] }`); OAuth app registration still **OPEN** ([04](04-cli-and-agent-skills.md))  
 - Mode B poll limits: **OPEN — not yet specified** ([07](07-architecture-and-api-contracts.md))  
 - AI redesign-generation layer: **OPEN — not yet specified**; not MVP ([06](06-ai-redesign-layer.md))  
 - Telemetry vs “no telemetry by default” for time-to-first-paste metric: **OPEN — not yet specified** ([07](07-architecture-and-api-contracts.md), [05](05-marketing-docs-site.md))  

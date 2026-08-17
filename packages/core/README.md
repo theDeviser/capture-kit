@@ -1,8 +1,10 @@
-# `@canvaskit/core`
+# @canvaskit/core
 
-Shared capture engine: load Strategy A (`capture.js`), allowlist, picker, events, history primitives.
+Shared capture primitives (allowlist, loadScript, history, picker, vault).
 
-- **Owning PRD:** [figma-docs/01-core-capture-engine.md](../../figma-docs/01-core-capture-engine.md), [07](../../figma-docs/07-architecture-and-api-contracts.md)
-- **Status:** Phase 0 — implemented
-- **Constraint:** never vendor Figma `capture.js`
-- **Temporary package scope:** `@canvaskit/*` until final npm name is provided
+```bash
+npm i @canvaskit/core
+# or: pnpm add @canvaskit/core
+```
+
+**Status:** publish-ready under temporary scope `@canvaskit` (name TBD). Run `pnpm publish:dry` from the monorepo root — do not publish until brand decision lands.

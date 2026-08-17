@@ -115,6 +115,8 @@ Agent-assisted install prompt is owned by [05-marketing-docs-site.md](05-marketi
 | Phase | In scope for npm | Definition of done |
 |-------|------------------|--------------------|
 | **Phase 0 — Foundations** | npm package (`/auto`, `init`, `captureNow`); public npm publish under clear name | DevDependency install + `/auto` or `initCapture` shows capture UI on allowlisted host; entire screen / select element works for clipboard paste |
+
+**Publish status (2026-08):** Packages are **publish-ready** (`publishConfig`, READMEs, `pnpm publish:dry`) under temporary `@canvaskit/*`. Live `npm publish` remains deferred until brand/name (#2 / #3) is decided.
 | **Phase 0.5 / 1 (NEW)** | Journey CTAs when vault ships ([11](11-journey-clipboard-vault.md)) | User can add captures to a named journey from npm UI (or deferred to extension — **OPEN**) |
 | **Phase 1 — Framework DX** | Vite plugin; Next helper; React helper; docs for 5 stacks; configurable hotkeys / theme / position | Vite and Next helpers ship; React helper available; hotkey configurable and does not default to stealing Ctrl/Cmd+C; SPA rebind on `pushState` / App Router |
 | **Phase 4** | Storybook addon | Storybook can attach kit via addon/decorators with element picker |

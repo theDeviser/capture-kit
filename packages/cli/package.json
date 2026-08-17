@@ -1,0 +1,64 @@
+{
+  "name": "@canvaskit/cli",
+  "version": "0.1.0",
+  "description": "Capture Kit CLI — open, file, batch, skill install, auth",
+  "type": "module",
+  "bin": {
+    "canvaskit": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theDeviser/capture-kit.git",
+    "directory": "packages/cli"
+  },
+  "dependencies": {
+    "@canvaskit/core": "workspace:*",
+    "commander": "^13.1.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "playwright": "^1.50.1",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "keywords": [
+    "figma",
+    "code-to-canvas",
+    "capture",
+    "cli"
+  ]
+}

@@ -1,16 +1,9 @@
-# `@canvaskit/react`
+# @canvaskit/react
 
-```tsx
-import { CaptureProvider, useCapture } from '@canvaskit/react'
+React helpers for Capture Kit.
 
-export function App() {
-  return (
-    <CaptureProvider force>
-      <Page />
-    </CaptureProvider>
-  )
-}
+```bash
+npm i -D @canvaskit/react @canvaskit/capture
 ```
 
-- **Owning PRD:** [figma-docs/02-npm-kit.md](../../figma-docs/02-npm-kit.md)
-- **Status:** Phase 1
+**Status:** publish-ready under temporary `@canvaskit` scope.

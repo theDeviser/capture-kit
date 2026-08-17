@@ -29,3 +29,8 @@
 | MKT-C5 | mkt | Integrations show Next/Vite/React/Vue/Remix (+ Cursor/Claude/Figma) | Chrome | 2026-08-17 | pass | 8 chips with SVG |
 | MKT-C6 | mkt | Homepage + `/playground` FAB still mount | Chrome | 2026-08-17 | pass | data-h2d-ignore + kit root |
 | EXT-C1 | 2 | Extension build; picker + history in content; Entire screen path | build+code | 2026-08-17 | pass | dist + startElementPicker; load-unpacked HITL for live inject |
+| P3-U1 | 3 | CLI skill install / batch resume / help | unit | 2026-08-17 | pass | packages/cli |
+| P3-B1 | 3 | `pnpm publish:dry` for publishable packages | dry-run | 2026-08-17 | pass | no live publish |
+| MKT-A1 | 3 | Add to Cursor opens cursor.com/link/prompt (not copy-only) | Chrome | 2026-08-17 | pass | window.open intercepted |
+| MKT-A2 | 3 | llms.txt + robots.txt serve; footer soft crawl note | Chrome | 2026-08-17 | pass | advisory policy |
+| MKT-A3 | 3 | Homepage FAB still mounts after Phase 3 | Chrome | 2026-08-17 | pass | data-h2d-ignore count 10 |
