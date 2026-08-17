@@ -1,0 +1,29 @@
+---
+description: Capture Kit product thesis, modes, and hard non-goals
+alwaysApply: true
+---
+
+# Capture Kit — product rules
+
+Source of truth: [`figma-docs/`](figma-docs/) (`00`–`11`). Do not invent product scope that contradicts those docs.
+
+## What we are
+
+- **Orchestration** around Figma Code to Canvas — not a replacement for Figma’s conversion engine.
+- Surfaces: npm kit, Chrome extension, CLI + agent skills, marketing/docs site; shared core.
+- Modes: **A** clipboard paste, **B** MCP file submit, **C** local metadata history.
+- **Journey Clipboard Vault** ([`figma-docs/11`](figma-docs/11-journey-clipboard-vault.md)): Mode A multi-payload memory — proposed Phase 0.5, not Phase 0 MVP unless explicitly started.
+
+## Hard constraints
+
+- **Never vendor** Figma `capture.js`. Always load from `https://mcp.figma.com/mcp/html-to-design/capture.js`.
+- **Do not invent** Figma MCP APIs that import stored clipboard / kiwi blobs. Mode B stays file-submit + poll.
+- Journey place path is **paste-centric**. Do not promise OS drag-and-drop onto the Figma canvas as editable layers (plugin DnD = stretch).
+- **AI redesign** ([`figma-docs/06`](figma-docs/06-ai-redesign-layer.md)) is **not** MVP.
+- Capture only pages the user owns or may capture; vault payloads may contain PII — local-first, no payload telemetry by default.
+- Working package name `@canvaskit/capture` is **proposed** until brand decision in `09`/`10` lands.
+
+## Docs vs code
+
+- Phase **−1**: docs, agent OS, scaffold only — no product feature code until the human says **“start Phase 0”**.
+- Prefer amending the owning `figma-docs/*` file over inventing requirements in chat.

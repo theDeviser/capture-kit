@@ -1,0 +1,19 @@
+# Phase status board
+
+Canonical phase bullets: [`figma-docs/10-roadmap-and-open-decisions.md`](../figma-docs/10-roadmap-and-open-decisions.md).  
+Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-journey-clipboard-vault.md).
+
+| Phase | Name | Status | Notes |
+|-------|------|--------|-------|
+| **−1** | Bootstrap (docs, agent OS, git, folder scaffold) | **in progress** | This session |
+| **0** | Foundations (core + npm + marketing site) | not started | Starts only when human says **“start Phase 0”** |
+| **0.5** | Journey Clipboard Vault MVP | proposed | After Phase 0 DoD; see `11` |
+| **1** | Framework DX | not started | |
+| **2** | Anywhere capture (extension) | not started | |
+| **3** | Agents & batch (CLI + skills) | not started | |
+| **4** | Fidelity & power | not started | Guided auto-walk / plugin DnD = stretch |
+
+## Orchestration intensity
+
+- Phase **−1** / docs: light mode — see [`workflow-orchestration.md`](../workflow-orchestration.md).
+- Phase **0+**: full mode — tests, verification, Chrome DevTools MCP for UI.

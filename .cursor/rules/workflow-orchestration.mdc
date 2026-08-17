@@ -1,0 +1,25 @@
+---
+description: When and how to apply workflow orchestration and task loops
+alwaysApply: true
+---
+
+# Workflow orchestration
+
+Follow [`workflow-orchestration.md`](workflow-orchestration.md) at the repo root.
+
+## Gate
+
+1. Read [`tasks/phases.md`](tasks/phases.md) for current phase.
+2. If Phase **−1** or docs-only: **light mode** (plan/checklist + edit; no fake product tests).
+3. If Phase **0+** code: **full mode** — plan non-trivial work, use `tasks/todo.md`, subagents for research/parallelism, verify before done, update `tasks/lessons.md` after user corrections.
+
+## Task files
+
+- Plan and progress: `tasks/todo.md` (checkable items + review section when finishing a batch).
+- Lessons after corrections: `tasks/lessons.md`.
+- Phase board: `tasks/phases.md` — keep status accurate when phases change.
+
+## Do not
+
+- Mark implementation complete without phase-appropriate proof (git/push for −1; tests + UI verify for 0+).
+- Start Phase 0 implementation without an explicit human go-ahead.

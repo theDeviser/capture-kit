@@ -1,0 +1,38 @@
+---
+description: Phase 0+ development quality bar (inactive until Phase 0 starts)
+alwaysApply: true
+---
+
+# Phase development quality bar
+
+**Inactive until** [`tasks/phases.md`](tasks/phases.md) shows Phase 0 (or later) as **in progress** and the human has said **“start Phase 0”** (or the matching phase). Until then, do not scaffold runnable apps or claim Chrome/test verification of product UI.
+
+When Phase 0+ **is** active:
+
+## Structure
+
+- Respect monorepo layout from [`figma-docs/07-architecture-and-api-contracts.md`](figma-docs/07-architecture-and-api-contracts.md): `packages/core`, `react`, `vite-plugin`, `next`, `cli`, `extension`; `apps/web`; `skills/cursor`, `skills/claude`.
+- Prefer minimal, focused changes; no drive-by refactors.
+
+## Tests
+
+- Add non-repetitive tests per module/feature (unit for core logic; integration for surfaces; E2E for critical journeys only once).
+- Do not duplicate the same assertion across three layers without reason.
+- Never mark done if tests fail; fix root cause.
+
+## UI / UX
+
+- Prioritize clear UX for capture, journey review, and place/paste flows.
+- Use a consistent icon set (**Lucide** unless the project standardizes otherwise).
+- Clean themes via CSS variables / design tokens — avoid generic purple-glow AI slop; follow existing brand when `apps/web` exists.
+- Kit UI must use `data-h2d-ignore` so chrome is excluded from captures.
+
+## Visual verification
+
+- For user-facing UI changes: verify with **Chrome DevTools MCP** (navigate, snapshot and/or screenshot) across primary touchpoints (capture → paste path; later journey manager).
+- Cover main user journeys from the owning PRD; don’t only test the happy path you coded last.
+
+## Self-verify loops
+
+- After implementing, write follow-up checks yourself (run test suite, fix failures, re-verify UI) before asking the human.
+- Human-in-the-loop: auth secrets, brand decisions, Phase 0.5 open decisions (#6–#8 in `figma-docs/10`), and explicit phase starts.
