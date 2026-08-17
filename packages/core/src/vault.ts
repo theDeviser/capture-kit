@@ -92,6 +92,7 @@ export function addStepToJourney(
     selector: string;
     captureKind: CaptureKind;
     payload: JourneyClipboardPayload;
+    previewDataUrl?: string;
   },
 ): Journey {
   const all = loadAll();
@@ -119,6 +120,7 @@ export function addStepToJourney(
     captureKind: input.captureKind,
     selected: true,
     payload: input.payload,
+    previewDataUrl: input.previewDataUrl,
   };
   j.steps.push(step);
   j.updatedAt = new Date().toISOString();

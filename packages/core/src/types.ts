@@ -25,6 +25,11 @@ export interface CaptureOptions {
   delay?: number;
   suppressFigmaUi?: boolean;
   endpoint?: string;
+  /**
+   * When true (default), temporarily mask likely PII in the capture subtree
+   * before Figma capture.js runs, then restore.
+   */
+  piiScrub?: boolean;
 }
 
 export type CaptureErrorCode =

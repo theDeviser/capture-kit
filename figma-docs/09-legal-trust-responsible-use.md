@@ -22,10 +22,11 @@ This document owns **legal, trust, and responsible-use** constraints, plus **nam
 - CSP bypass (CLI/extension) is a local browser technique — document risk  
 - Trademark: avoid implying official Figma affiliation in name/logo  
 - **NEW — Journey vault:** Stored clipboard payloads may contain page content / PII — local-first, clear/retention controls, no payload telemetry by default; agent read policy **OPEN** — see [11-journey-clipboard-vault.md](11-journey-clipboard-vault.md)  
+- **Phase 6 — Privacy scrub:** Default-on **local** heuristic scrub before Mode A capture ([12-privacy-scrub-engine.md](12-privacy-scrub-engine.md)). Not a compliance certification; users may disable for raw capture. No payload telemetry; no cloud scrubbing.
 
 NFR cross-check ([07](07-architecture-and-api-contracts.md)): Proprietary license + attribute Figma Code to Canvas; no telemetry by default; no credentials in npm package; extension privacy policy; history local-first; journey vault local-first when [11](11-journey-clipboard-vault.md) ships.
 
-Full privacy policy text and Web Store disclosure wording: **OPEN — not yet specified**.
+Full privacy policy text and Web Store disclosure wording: **OPEN — not yet specified** (marketing `/privacy` stub + scrub disclosure shipped Phase 6).
 
 ---
 

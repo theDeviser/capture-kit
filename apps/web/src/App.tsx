@@ -82,7 +82,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Do you vendor capture.js?",
-    a: "Never. We always load https://mcp.figma.com/mcp/html-to-design/capture.js from Figma’s CDN.",
+    a: "Never. We always load https://mcp.figma.com/mcp/html-to-design/capture.js from Figma’s CDN. Details in Docs.",
+  },
+  {
+    q: "How does PII scrub work?",
+    a: "Default-on local heuristics mask passwords, emails, cards, and secret-like text in the DOM before capture, then restore. Disable with piiScrub: false. Not a compliance certification.",
   },
   {
     q: "Can I capture any site?",
@@ -132,13 +136,12 @@ function SiteNav() {
         </Link>
         <nav className="nav-links" aria-label="Primary">
           <a href="#proof">Proof</a>
-          <a href="#how">How</a>
-          <a href="#surfaces">Surfaces</a>
-          <a href="#install">Install</a>
+          <a href="#plans">Plans</a>
+          <a href="#privacy-scrub">Privacy</a>
+          <Link href="/docs">Docs</Link>
           <Link href="/playground">Playground</Link>
-          <Link href="/privacy">Privacy</Link>
         </nav>
-        <a className="btn btn-primary btn-nav" href="#cta">
+        <a className="btn btn-primary btn-nav" href="#demo">
           Start capturing
         </a>
       </div>
@@ -237,30 +240,10 @@ export function App() {
             <a className="btn btn-primary" href="#demo">
               Try the live demo
             </a>
-            <Link className="btn btn-ghost" href="/playground">
-              Playground
+            <Link className="btn btn-ghost" href="/docs">
+              Docs
             </Link>
-            <a className="btn btn-ghost" href="#chrome">
-              Add to Chrome
-            </a>
           </motion.div>
-          <motion.div
-            {...heroMotion}
-            transition={{ duration: 0.65, ease, delay: 0.26 }}
-          >
-            <AgentInstallButtons compact />
-          </motion.div>
-          <p className="hero-note">
-            Orchestrates{" "}
-            <a
-              href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Figma Code to Canvas
-            </a>
-            . We never vendor <code>capture.js</code>.
-          </p>
         </motion.div>
         <motion.div
           className="hero-visual"
@@ -274,6 +257,27 @@ export function App() {
         >
           <HeroJourneyMock />
         </motion.div>
+      </section>
+
+      <section className="section metrics" id="metrics">
+        <Reveal>
+          <p className="eyebrow">Design handoff, faster</p>
+          <h2>Built for how design–eng actually works</h2>
+          <ul className="metric-grid">
+            <li>
+              <strong>0 MCP calls</strong>
+              <span>Mode A clipboard paste — no seat burn for humans</span>
+            </li>
+            <li>
+              <strong>Multi-step memory</strong>
+              <span>Journey vault without re-capturing the same flow</span>
+            </li>
+            <li>
+              <strong>PII masked by default</strong>
+              <span>Local scrub before payload hits the clipboard</span>
+            </li>
+          </ul>
+        </Reveal>
       </section>
 
       <section className="section proof" id="proof">
@@ -310,6 +314,34 @@ export function App() {
               </div>
               <p>Paste into any file — Mode A clipboard path.</p>
             </figure>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="section" id="plans">
+        <Reveal>
+          <p className="eyebrow">Every Figma plan</p>
+          <h2>MCP quotas shouldn’t block designers</h2>
+          <p className="sub">
+            Pro, Team, and Enterprise seats limit MCP tool calls. Mode B (send
+            to file) uses those calls. Capture Kit’s human path is Mode A —
+            clipboard paste — so you are not burning MCP for everyday handoff.
+            We do not bypass Figma security; we avoid the quota path when paste
+            is enough.
+          </p>
+          <div className="plan-grid">
+            <article>
+              <h3>Pro</h3>
+              <p>Clipboard paste works without MCP. Agents still use Mode B when needed.</p>
+            </article>
+            <article>
+              <h3>Team</h3>
+              <p>Shared journeys stay local. Paste next keeps one OS clipboard slot honest.</p>
+            </article>
+            <article>
+              <h3>Enterprise</h3>
+              <p>Same Mode A path — no invented blob APIs, no vendor of capture.js.</p>
+            </article>
           </div>
         </Reveal>
       </section>
@@ -366,6 +398,65 @@ export function App() {
         </Reveal>
       </section>
 
+      <section className="section" id="privacy-scrub">
+        <Reveal>
+          <p className="eyebrow">Privacy-friendly by default</p>
+          <h2>Credentials stay off the clipboard</h2>
+          <p className="sub">
+            Capturing a live screen can include passwords, emails, and IDs.
+            Capture Kit runs a <strong>local</strong> scrub before serialization —
+            masking fields into presets — then restores the page. No cloud model.
+            Toggle off for raw capture when you own the content.
+          </p>
+          <div className="scrub-compare">
+            <div>
+              <span className="proof-badge">Raw risk</span>
+              <code>password=hunter2 · a@corp.com</code>
+            </div>
+            <div>
+              <span className="proof-badge proof-badge-ok">Scrubbed</span>
+              <code>•••••••• · [email]</code>
+            </div>
+          </div>
+          <p className="sub">
+            <Link href="/privacy">Privacy</Link> · <Link href="/docs#privacy-scrub">Docs</Link>
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="section" id="social">
+        <Reveal>
+          <p className="eyebrow">Early signal</p>
+          <h2>What teams want from handoff</h2>
+          <p className="sub social-note">
+            Illustrative quotes until customer case studies ship.
+          </p>
+          <div className="quote-grid">
+            <blockquote>
+              <p>
+                “I need editable layers from localhost — not another PNG dump —
+                without spending MCP quota on every paste.”
+              </p>
+              <footer>Design engineer · product team</footer>
+            </blockquote>
+            <blockquote>
+              <p>
+                “Journey memory with Paste next matches how we actually place
+                screens in Figma — one clipboard slot at a time.”
+              </p>
+              <footer>Product designer · multi-step flow</footer>
+            </blockquote>
+            <blockquote>
+              <p>
+                “Default PII scrub is the difference between demo-safe captures
+                and accidentally shipping credentials into a file.”
+              </p>
+              <footer>Security-conscious founder</footer>
+            </blockquote>
+          </div>
+        </Reveal>
+      </section>
+
       <section className="section" id="demo">
         <Reveal>
           <h2>Live demo</h2>
@@ -396,6 +487,31 @@ export function App() {
               </div>
             </div>
           </div>
+        </Reveal>
+      </section>
+
+      <section className="section" id="get-started">
+        <Reveal>
+          <p className="eyebrow">Get started</p>
+          <h2>Install, agents, Chrome, playground</h2>
+          <p className="sub">
+            Secondary paths — kept off the hero so you can start with one click.
+          </p>
+          <div className="cta-row">
+            <a className="btn btn-ghost" href="#install">
+              Framework install
+            </a>
+            <Link className="btn btn-ghost" href="/playground">
+              Playground
+            </Link>
+            <a className="btn btn-ghost" href="#chrome">
+              Add to Chrome
+            </a>
+            <Link className="btn btn-ghost" href="/docs">
+              Full docs
+            </Link>
+          </div>
+          <AgentInstallButtons />
         </Reveal>
       </section>
 

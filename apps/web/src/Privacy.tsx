@@ -21,10 +21,12 @@ export function Privacy() {
       <article className="section privacy-doc">
         <p className="eyebrow">Legal / trust</p>
         <h1>Privacy</h1>
-        <p className="lede">
-          Capture Kit is local-first orchestration around Figma Code to Canvas.
-          This stub prepares Chrome Web Store and marketing disclosure; full
-          policy lives in product docs.
+        <p>
+          Capture only pages you own or may capture. Vault payloads can contain
+          PII — local-first, no payload telemetry by default. Phase 6 adds
+          default-on <strong>local PII scrub</strong> before Mode A capture
+          (heuristics, not a compliance cert). See product docs{" "}
+          <code>figma-docs/12-privacy-scrub-engine.md</code>.
         </p>
 
         <h2>What we process</h2>

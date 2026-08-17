@@ -14,6 +14,8 @@ export interface InitCaptureOptions {
   allowlist?: string[];
   delay?: number;
   suppressFigmaUi?: boolean;
+  /** Default true — local PII scrub before Mode A capture. */
+  piiScrub?: boolean;
   position?: CapturePosition;
   /**
    * Keyboard shortcut to capture entire screen.

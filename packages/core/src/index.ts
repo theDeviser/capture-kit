@@ -48,6 +48,13 @@ export {
 export { startElementPicker } from "./picker.js";
 export { shouldActivateKit } from "./prodGate.js";
 export {
+  PII_MASK_PRESETS,
+  resolveScrubRoot,
+  scrubPiiInSubtree,
+} from "./piiScrub.js";
+export type { PiiPreset, PiiScrubReport, PiiScrubSession } from "./piiScrub.js";
+export { captureElementPreview } from "./preview.js";
+export {
   addStepToJourney,
   clearAllJourneys,
   clearJourney,

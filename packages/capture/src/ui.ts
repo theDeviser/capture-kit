@@ -2,6 +2,7 @@ import {
   DATA_H2D_IGNORE,
   addStepToJourney,
   assertFigmaClipboardPayload,
+  captureElementPreview,
   captureForClipboard,
   clearHistory,
   consumeInterceptedClipboardPayload,
@@ -43,6 +44,7 @@ const ICONS = {
   journey: icon(
     '<path d="M4 19h16"/><path d="M4 5h10"/><path d="M4 12h16"/><circle cx="18" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="19" r="2"/>',
   ),
+  chevronUp: icon('<path d="m18 15-6-6-6 6"/>'),
 };
 
 export function mountCaptureUi(
@@ -109,16 +111,68 @@ export function mountCaptureUi(
     return btn;
   };
 
-  const destSelect = document.createElement("select");
-  destSelect.setAttribute(DATA_H2D_IGNORE, "true");
-  destSelect.setAttribute("aria-label", "Capture destination");
-  destSelect.title = "Capture destination";
-  destSelect.innerHTML = `<option value="journey">Add to journey</option><option value="copy">Copy once</option>`;
-  destSelect.style.cssText =
-    "all:unset;box-sizing:border-box;max-width:118px;height:36px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,0.08);color:#f4f5f7;font:500 11px/36px ui-sans-serif,system-ui,sans-serif;cursor:pointer";
-  destSelect.addEventListener("change", () => {
-    captureDestination = destSelect.value as "copy" | "journey";
+  const destWrap = document.createElement("div");
+  destWrap.setAttribute(DATA_H2D_IGNORE, "true");
+  destWrap.style.cssText = "position:relative;display:inline-flex";
+
+  const destBtn = document.createElement("button");
+  destBtn.type = "button";
+  destBtn.setAttribute(DATA_H2D_IGNORE, "true");
+  destBtn.setAttribute("aria-label", "Capture destination");
+  destBtn.setAttribute("aria-haspopup", "menu");
+  destBtn.title = "Add to journey or copy once";
+  destBtn.innerHTML = ICONS.chevronUp;
+  destBtn.style.cssText =
+    "all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;cursor:pointer;color:#f4f5f7";
+  destBtn.addEventListener("mouseenter", () => {
+    destBtn.style.background = "rgba(255,255,255,0.1)";
   });
+  destBtn.addEventListener("mouseleave", () => {
+    destBtn.style.background = "transparent";
+  });
+
+  const destMenu = document.createElement("div");
+  destMenu.setAttribute(DATA_H2D_IGNORE, "true");
+  destMenu.setAttribute("role", "menu");
+  destMenu.hidden = true;
+  destMenu.style.cssText =
+    "position:absolute;bottom:calc(100% + 6px);left:0;min-width:160px;padding:6px;border-radius:10px;background:#1a1d24;border:1px solid rgba(255,255,255,0.12);box-shadow:0 8px 24px rgba(0,0,0,0.35);z-index:2";
+
+  const syncDestMenu = () => {
+    destMenu.replaceChildren();
+    for (const [value, label] of [
+      ["journey", "Add to journey"],
+      ["copy", "Copy once"],
+    ] as const) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.setAttribute(DATA_H2D_IGNORE, "true");
+      item.setAttribute("role", "menuitemradio");
+      item.setAttribute("aria-checked", String(captureDestination === value));
+      item.textContent =
+        captureDestination === value ? `✓ ${label}` : label;
+      item.style.cssText =
+        "all:unset;display:block;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;font:500 12px/1.3 ui-sans-serif,system-ui,sans-serif;color:#f4f5f7;cursor:pointer";
+      item.addEventListener("click", () => {
+        captureDestination = value;
+        destMenu.hidden = true;
+        destBtn.title = label;
+        syncDestMenu();
+      });
+      item.addEventListener("mouseenter", () => {
+        item.style.background = "rgba(255,255,255,0.08)";
+      });
+      item.addEventListener("mouseleave", () => {
+        item.style.background = "transparent";
+      });
+      destMenu.appendChild(item);
+    }
+  };
+  syncDestMenu();
+  destBtn.addEventListener("click", () => {
+    destMenu.hidden = !destMenu.hidden;
+  });
+  destWrap.append(destBtn, destMenu);
 
   const runCapture = async (selector: string, kind: "entire" | "component") => {
     setStatus(
@@ -128,26 +182,37 @@ export function mountCaptureUi(
       "busy",
     );
     try {
-      await captureForClipboard({
+      const result = await captureForClipboard({
         selector,
         delay: options.delay,
         suppressFigmaUi: options.suppressFigmaUi,
+        piiScrub: options.piiScrub,
       });
+      const scrubNote =
+        result.scrub &&
+        result.scrub.maskedFields + result.scrub.maskedTextNodes > 0
+          ? ` · masked ${result.scrub.maskedFields + result.scrub.maskedTextNodes} PII spots`
+          : "";
       if (captureDestination === "journey") {
         const intercepted = consumeInterceptedClipboardPayload();
         const payload =
           intercepted ?? (await readClipboardPayload());
         assertFigmaClipboardPayload(payload);
+        const previewDataUrl = await captureElementPreview(selector);
         const journey = ensureActiveJourney();
         addStepToJourney(journey.id, {
           selector,
           captureKind: kind,
           payload,
+          previewDataUrl,
         });
-        setStatus("Added to journey — open Journey to place later", "ok");
+        setStatus(
+          `Added to journey — open Journey to place later${scrubNote}`,
+          "ok",
+        );
         if (sideMode === "journey" && !sidePanel.hidden) renderJourney();
       } else {
-        setStatus("Copied for Figma — paste into an open file", "ok");
+        setStatus(`Copied for Figma — paste into an open file${scrubNote}`, "ok");
       }
       if (sideMode === "history" && !sidePanel.hidden) renderHistory();
     } catch (e) {
@@ -211,7 +276,7 @@ export function mountCaptureUi(
     const notice = document.createElement("p");
     notice.style.cssText = "margin:0;font-size:11px;color:#5c6170";
     notice.textContent =
-      "Vault may include page content (PII). Stored locally. Prefer Paste next (one OS clipboard slot). Compose & copy once is experimental — if Figma shows one frame, use Paste next.";
+      "Vault may include page content. PII scrub is on by default (local). Prefer Paste next. Compose is experimental.";
 
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
@@ -309,6 +374,18 @@ export function mountCaptureUi(
     const top = document.createElement("div");
     top.style.cssText = "display:flex;gap:8px;align-items:center";
 
+    if (step.previewDataUrl) {
+      const thumb = document.createElement("img");
+      thumb.src = step.previewDataUrl;
+      thumb.alt = "";
+      thumb.width = 48;
+      thumb.height = 36;
+      thumb.setAttribute(DATA_H2D_IGNORE, "true");
+      thumb.style.cssText =
+        "width:48px;height:36px;object-fit:cover;border-radius:6px;border:1px solid #e4e1d8;flex-shrink:0;background:#eee";
+      top.appendChild(thumb);
+    }
+
     const check = document.createElement("input");
     check.type = "checkbox";
     check.checked = step.selected;
@@ -373,7 +450,7 @@ export function mountCaptureUi(
   };
 
   bar.append(
-    destSelect,
+    destWrap,
     mkBtn("Entire screen", ICONS.camera, () => {
       void runCapture("*", "entire");
     }),

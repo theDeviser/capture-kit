@@ -3,7 +3,7 @@
 **Source of truth for shipped vs pending.** Update this file in the same commit as every implementation slice.  
 Roadmap OPEN index remains [`figma-docs/10-roadmap-and-open-decisions.md`](../figma-docs/10-roadmap-and-open-decisions.md). Phase board: [`phases.md`](phases.md).
 
-Last updated: 2026-08-17 (Phase 5 complete)
+Last updated: 2026-08-17 (Phase 6 complete)
 
 ---
 
@@ -19,7 +19,7 @@ Last updated: 2026-08-17 (Phase 5 complete)
 | AI redesign | **Not MVP** ([figma-docs/06](../figma-docs/06-ai-redesign-layer.md)) |
 | Marketing type | Plus Jakarta Sans (not Inter / Syne / DM Sans) |
 | Marketing color | **Figma canvas gray + `#0D99FF`** (Phase 5); no purple clone of Wispr/capturekit.dev |
-| Agent icons | Inline SVG `currentColor`; no `filter: invert` |
+| Agent icons | Official Cursor + Claude marks (monochrome `currentColor`); no `filter: invert` |
 | Agent install | Cursor `cursor.com/link/prompt` + Claude `claude-cli://` + `npx @canvaskit/cli skill install` |
 | Crawl policy | Advisory `robots.txt` / `llms.txt` — honor system, not DRM |
 | Hotkey (#4) | **Closed by ship:** default `Alt+Shift+C` |
@@ -28,6 +28,7 @@ Last updated: 2026-08-17 (Phase 5 complete)
 | Extension conversion (#1) | **Strategy A primary; Strategy B = fetch+inline fallback** (still Figma CDN) |
 | Vault place (#7) | Paste-next + guided paste-all + experimental Compose & copy once |
 | Journey Manager host (#6) | **Panel now** (npm/extension); **Mac companion** = Phase 5 Tauri scaffold |
+| PII scrub (#12) | **Default-on local heuristics** before Mode A; toggle off for raw; no cloud |
 | Monorepo installer | pnpm; packages target **npm registry** (users may use npm or pnpm) |
 | License | Proprietary / UNLICENSED |
 
@@ -72,6 +73,13 @@ Last updated: 2026-08-17 (Phase 5 complete)
 - Mac companion scaffold: `apps/desktop` (Vite UI + Tauri config stub)
 - Decision #6 closed: panel host now + Mac coach scaffold
 
+### Phase 6 — Trust, discoverability & capture UX
+- Local PII scrub engine ([figma-docs/12](../figma-docs/12-privacy-scrub-engine.md)) — default-on in `captureForClipboard`
+- `/docs` + SEO (sitemap, OG, JSON-LD, robots allow search engines)
+- Landing declutter; metrics; MCP-vs-clipboard; privacy scrub band; quote cards
+- Official Cursor + Claude simple-icons marks
+- FAB chevron destination + journey `previewDataUrl` thumbs
+
 ---
 
 ## Pending — deferred / HITL / blocked (known, not forgotten)
@@ -88,7 +96,7 @@ Last updated: 2026-08-17 (Phase 5 complete)
 | AI redesign layer | **Out of scope** |
 | Unattended Accessibility paste-all | **Deferred — fragile** |
 | Invented Figma MCP blob import | **Never** |
-| Capture FAB visual redesign | Deferred |
+| Capture FAB visual redesign | **Phase 6 shipped** (chevron dest + thumbs); further polish deferred |
 | True alternate serializer (non–capture.js) | Research deferred; B today = CDN inject via fetch |
 | Full Mac App Store / tray polish | Roadmap after Tauri + rustup on build machine |
 

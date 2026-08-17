@@ -5,6 +5,11 @@ import {
   createHistoryRecord,
 } from "./history.js";
 import { loadCaptureScript } from "./loadScript.js";
+import {
+  resolveScrubRoot,
+  scrubPiiInSubtree,
+  type PiiScrubReport,
+} from "./piiScrub.js";
 import type { CaptureOptions } from "./types.js";
 
 function randomCaptureId(): string {
@@ -119,7 +124,11 @@ function waitForClipboardWrite(timeoutMs: number): {
  */
 export async function captureForClipboard(
   options: CaptureOptions = {},
-): Promise<{ captureId: string; selector: string }> {
+): Promise<{
+  captureId: string;
+  selector: string;
+  scrub?: PiiScrubReport;
+}> {
   const captureId = options.captureId ?? randomCaptureId();
   const selector = options.selector ?? "*";
   const delay = options.delay ?? 0;
@@ -140,8 +149,13 @@ export async function captureForClipboard(
 
   if (delay > 0) await sleep(delay);
 
+  const scrubEnabled = options.piiScrub !== false;
+  const scrubRoot = scrubEnabled ? resolveScrubRoot(selector) : null;
+  const scrubSession = scrubRoot ? scrubPiiInSubtree(scrubRoot) : null;
+
   const api = window.figma?.captureForDesign;
   if (!api) {
+    scrubSession?.restore();
     const detail = {
       code: "script-load-failed" as const,
       message: "window.figma.captureForDesign is unavailable",
@@ -195,7 +209,14 @@ export async function captureForClipboard(
     throw Object.assign(new Error(detail.message), detail);
   } finally {
     restore();
+    scrubSession?.restore();
   }
+
+  const scrubbed =
+    scrubSession &&
+    scrubSession.report.maskedFields + scrubSession.report.maskedTextNodes > 0
+      ? scrubSession.report
+      : undefined;
 
   const record = createHistoryRecord({
     selector,
@@ -203,7 +224,7 @@ export async function captureForClipboard(
   });
   appendHistory(record);
   emitHistory(record);
-  emitSuccess({ captureId, selector, record });
+  emitSuccess({ captureId, selector, record, scrub: scrubbed });
 
-  return { captureId, selector };
+  return { captureId, selector, scrub: scrubbed };
 }

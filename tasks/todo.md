@@ -1,14 +1,14 @@
-# Current todo — feature/phase-5-launch
+# Current todo — feature/phase-6-trust
 
 ## Checklist
 
-- [x] Chrome audit Wispr + site → design-slots.md + UX-*
-- [x] Landing Wispr IA × Figma theme + Framer Motion; Chrome verify
-- [x] Phase 5 board/inventory; #6 panel+Mac; privacy; Webpack/Astro
-- [x] Mac companion Tauri scaffold (`apps/desktop`)
-- [x] Full touchpoint tests + merge main
+- [x] figma-docs 09/11/12 + inventory/phases/remaining
+- [x] Core piiScrub + capture wire + tests
+- [x] Landing + /docs + SEO + official Cursor/Claude icons
+- [x] FAB chevron destination + journey thumbnails
+- [x] Verify + merge main
 
 ## Review
 
-- Phase 5 launch readiness shipped. Native Tauri binary needs rustup later.
-- Still deferred/HITL: brand+publish, Web Store, J8/J-compose, cloud, DnD, AI.
+- Phase 6 trust/discoverability/capture UX shipped.
+- Next: Phase 7 onboarding + Mac tray; HITL brand/publish/Web Store/J8.

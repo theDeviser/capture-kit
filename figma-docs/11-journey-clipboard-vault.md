@@ -154,6 +154,7 @@ Mode B (MCP file capture) can land frames in a Figma file automatically but hits
 ## Privacy & trust (NEW)
 
 - Vault may contain PII from captured pages — document in [09-legal-trust-responsible-use.md](09-legal-trust-responsible-use.md) when accepted  
+- **Phase 6:** Default-on local PII scrub before capture ([12-privacy-scrub-engine.md](12-privacy-scrub-engine.md)); journey steps may store optional `previewDataUrl` thumbnails (canvas snapshot, not kiwi decode)  
 - Default: local-only; no telemetry of payloads  
 - Clear journey / clear all; retention TTL **OPEN — not yet specified**  
 - If agent tools can read vault: explicit user consent / redaction policy **OPEN — not yet specified**  

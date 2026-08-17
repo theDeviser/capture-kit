@@ -4,11 +4,13 @@ import {
   EVENT_SUCCESS,
 } from "./constants.js";
 import type { CaptureErrorDetail, HistoryRecord } from "./types.js";
+import type { PiiScrubReport } from "./piiScrub.js";
 
 export function emitSuccess(detail: {
   captureId: string;
   selector: string;
   record?: HistoryRecord;
+  scrub?: PiiScrubReport;
 }): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(

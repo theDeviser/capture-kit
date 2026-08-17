@@ -63,9 +63,17 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 - [ ] Full Tauri native build (needs rustup on machine)
 - [x] Inventory + test-cases + phases updated
 
+## Phase 6 — Trust, discoverability & capture UX
+
+- [x] Local PII scrub (default-on) + docs 12
+- [x] `/docs` + SEO
+- [x] Landing declutter / metrics / MCP / privacy cards / icons
+- [x] FAB chevron + journey thumbnails
+- [x] Verify + merge
+
 ## Deferred / explicit non-goals (near-term)
 
-- [ ] Capture FAB visual redesign
+- [ ] Capture FAB further polish (Phase 6 chevron+thumbs shipped)
 - [ ] `npm publish` / final package rename (note: capturekit.dev is a different Screenshot API product) — packages are **publish-ready**; dry-run via `pnpm publish:dry`
 - [ ] Mode B MCP server + true Cursor MCP install deeplink
 - [ ] Cloud / team vault

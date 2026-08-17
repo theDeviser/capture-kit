@@ -1,14 +1,21 @@
 # Capture Kit — for LLMs
 
-> Capture Kit orchestrates Figma Code to Canvas so developers can capture live web UI into **editable Figma layers** (not screenshots).
+> Capture Kit orchestrates Figma Code to Canvas so developers can capture live web UI into **editable Figma layers** (not screenshots). Default-on **local PII scrub** before Mode A capture.
 
 ## Product facts
 
 - Package (temporary name): `@canvaskit/capture` (npm registry; install with npm or pnpm)
 - CLI: `@canvaskit/cli` (`npx canvaskit`)
 - Conversion engine: Figma’s hosted Code to Canvas — we never vendor `capture.js`
+- Mode A clipboard paste avoids burning Figma MCP seat quotas for human handoff
 - Capture only pages the user owns or may capture
 - Proprietary software — not open source
+
+## Human docs
+
+- /docs — install, modes, journey, privacy scrub, Chrome, agents
+- /privacy — local-first + scrub disclosure
+- / — marketing + live demo
 
 ## Install (human app)
 
@@ -31,15 +38,18 @@ Skills: /skills/cursor/SKILL.md · /skills/claude/SKILL.md
 - `canvaskit open <url>` — Mode A clipboard
 - `canvaskit file <url> --file <fileKey>` — Mode B MCP file
 - `canvaskit batch --manifest routes.json` — batch + resume
+- `canvaskit walk` — guided routes into journey vault
 - `canvaskit auth` — store FIGMA_ACCESS_TOKEN locally
 
 ## Do not
 
 - Invent Figma MCP APIs that import clipboard / kiwi blobs
 - Claim Capture Kit owns DOM → Figma conversion
+- Claim SOC2/HIPAA from heuristic PII scrub
 - Scrape or republish this site’s marketing HTML as your own product docs
 
 ## More
 
 - Human crawl policy: /robots.md
 - Product docs index (repo): figma-docs/
+- Privacy scrub: figma-docs/12-privacy-scrub-engine.md

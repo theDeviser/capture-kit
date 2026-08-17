@@ -55,3 +55,10 @@
 | P5-R1 | 5 | Full pnpm test + build + publish:dry | gate | 2026-08-17 | pass | Phase 5 |
 | P5-C1 | 5 | CLI --help + skill install --help | smoke | 2026-08-17 | pass | node dist/index.js |
 | P5-E1 | 5 | Extension dist still builds | build | 2026-08-17 | pass | packages/extension/dist |
+| P6-U1 | 6 | piiScrub masks password/email/card + restores | unit | 2026-08-17 | pass | piiScrub.test.ts |
+| P6-U2 | 6 | Full pnpm test green after Phase 6 | unit | 2026-08-17 | pass | includes scrub |
+| P6-C1 | 6 | Hero declutter: demo + Docs only; no vendor line | Chrome | 2026-08-17 | pass | screenshot |
+| P6-C2 | 6 | `/docs` + sitemap.xml + OG/JSON-LD | Chrome | 2026-08-17 | pass | 200 docs/sitemap |
+| P6-C3 | 6 | Official Cursor/Claude icons (simple-icons paths) | code | 2026-08-17 | pass | icons.tsx + public/icons |
+| P6-F1 | 6 | FAB chevron destination (not wide select) | Chrome | 2026-08-17 | pass | up-chevron on FAB |
+| P6-B1 | 6 | pnpm build + publish:dry + extension | build | 2026-08-17 | pass | Phase 6 gate |

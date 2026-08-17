@@ -14,6 +14,7 @@ Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-jou
 | **3** | Agents & batch (CLI + skills) | **complete** | CLI + deeplinks + publish-ready; OAuth app HITL |
 | **4** | Fidelity & power | **complete** | Compose + Storybook + B fallback + walk; DnD/cloud deferred |
 | **5** | Launch readiness | **complete** | Wispr-IA landing + Figma theme; privacy stub; Webpack/Astro; Mac companion scaffold |
+| **6** | Trust, discoverability & capture UX | **complete** | PII scrub; /docs + SEO; landing declutter; FAB previews + icons |
 
 ## Orchestration intensity
 

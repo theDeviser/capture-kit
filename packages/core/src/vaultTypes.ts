@@ -20,6 +20,8 @@ export interface JourneyStep {
   captureKind: CaptureKind;
   selected: boolean;
   payload: JourneyClipboardPayload;
+  /** Optional local canvas thumbnail (not Figma clipboard decode). */
+  previewDataUrl?: string;
 }
 
 export interface Journey {
