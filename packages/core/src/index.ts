@@ -8,6 +8,10 @@ export {
   FIGMA_CAPTURE_SCRIPT_URL,
   HISTORY_STORAGE_KEY,
 } from "./constants.js";
+export {
+  readClipboardPayload,
+  writeClipboardPayload,
+} from "./clipboardPayload.js";
 export { emitError, emitHistory, emitSuccess } from "./events.js";
 export {
   appendHistory,
@@ -23,6 +27,23 @@ export {
 } from "./loadScript.js";
 export { startElementPicker } from "./picker.js";
 export { shouldActivateKit } from "./prodGate.js";
+export {
+  addStepToJourney,
+  clearAllJourneys,
+  clearJourney,
+  ensureActiveJourney,
+  getActiveJourney,
+  getJourney,
+  listJourneys,
+  removeStep,
+  renameJourney,
+  renameStep,
+  reorderStep,
+  selectedSteps,
+  setStepSelected,
+  updateJourneySteps,
+} from "./vault.js";
+export { JOURNEY_SOFT_CAP, JOURNEY_STORAGE_KEY } from "./vaultTypes.js";
 export type {
   CaptureErrorCode,
   CaptureErrorDetail,
@@ -32,3 +53,9 @@ export type {
   ViewportInfo,
 } from "./types.js";
 export type { PickerResult } from "./picker.js";
+export type {
+  CaptureKind,
+  Journey,
+  JourneyClipboardPayload,
+  JourneyStep,
+} from "./vaultTypes.js";

@@ -7,7 +7,11 @@ export {
   EVENT_HISTORY,
   EVENT_SUCCESS,
   FIGMA_CAPTURE_SCRIPT_URL,
+  JOURNEY_SOFT_CAP,
   clearHistory,
+  ensureActiveJourney,
   formatProvenanceMarkdown,
+  getActiveJourney,
   listHistory,
+  listJourneys,
 } from "@canvaskit/core";

@@ -1,11 +1,23 @@
 import {
   DATA_H2D_IGNORE,
+  addStepToJourney,
   captureForClipboard,
   clearHistory,
+  ensureActiveJourney,
   formatProvenanceMarkdown,
+  getActiveJourney,
   listHistory,
+  readClipboardPayload,
+  removeStep,
+  renameJourney,
+  renameStep,
+  reorderStep,
+  selectedSteps,
+  setStepSelected,
   startElementPicker,
+  writeClipboardPayload,
   type HistoryRecord,
+  type Journey,
 } from "@canvaskit/core";
 import type { InitCaptureOptions } from "./types.js";
 
@@ -25,7 +37,9 @@ const ICONS = {
   history: icon(
     '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   ),
-  x: icon('<path d="M18 6 6 18M6 6l12 12"/>'),
+  journey: icon(
+    '<path d="M4 19h16"/><path d="M4 5h10"/><path d="M4 12h16"/><circle cx="18" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="19" r="2"/>',
+  ),
 };
 
 export function mountCaptureUi(
@@ -33,58 +47,33 @@ export function mountCaptureUi(
   options: InitCaptureOptions,
 ): { setStatus: (msg: string, tone?: StatusTone) => void } {
   root.replaceChildren();
+  ensureActiveJourney("Untitled journey");
 
   const panel = document.createElement("div");
   panel.setAttribute(DATA_H2D_IGNORE, "true");
-  panel.style.cssText = [
-    "display:flex",
-    "flex-direction:column",
-    "gap:8px",
-    "align-items:flex-end",
-  ].join(";");
+  panel.style.cssText =
+    "display:flex;flex-direction:column;gap:8px;align-items:flex-end";
 
   const status = document.createElement("div");
   status.setAttribute(DATA_H2D_IGNORE, "true");
-  status.style.cssText = [
-    "max-width:280px",
-    "padding:8px 10px",
-    "border-radius:8px",
-    "font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif",
-    "background:#1a1d24",
-    "color:#e8eaed",
-    "display:none",
-  ].join(";");
+  status.style.cssText =
+    "max-width:300px;padding:8px 10px;border-radius:8px;font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif;background:#1a1d24;color:#e8eaed;display:none";
 
   const bar = document.createElement("div");
   bar.setAttribute(DATA_H2D_IGNORE, "true");
   bar.setAttribute("role", "toolbar");
-  bar.setAttribute("aria-label", "Canvas Capture Kit");
-  bar.style.cssText = [
-    "display:flex",
-    "gap:6px",
-    "padding:8px",
-    "border-radius:14px",
-    "background:#12141a",
-    "color:#f4f5f7",
-    "box-shadow:0 8px 28px rgba(0,0,0,0.28)",
-    "border:1px solid rgba(255,255,255,0.08)",
-  ].join(";");
+  bar.setAttribute("aria-label", "Capture Kit");
+  bar.style.cssText =
+    "display:flex;gap:6px;padding:8px;border-radius:14px;background:#12141a;color:#f4f5f7;box-shadow:0 8px 28px rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.08)";
 
-  const historyPanel = document.createElement("div");
-  historyPanel.setAttribute(DATA_H2D_IGNORE, "true");
-  historyPanel.hidden = true;
-  historyPanel.style.cssText = [
-    "width:300px",
-    "max-height:320px",
-    "overflow:auto",
-    "padding:12px",
-    "border-radius:12px",
-    "background:#f7f6f2",
-    "color:#1a1d24",
-    "font:13px/1.4 ui-sans-serif,system-ui,sans-serif",
-    "box-shadow:0 8px 28px rgba(0,0,0,0.18)",
-    "border:1px solid #e4e1d8",
-  ].join(";");
+  const sidePanel = document.createElement("div");
+  sidePanel.setAttribute(DATA_H2D_IGNORE, "true");
+  sidePanel.hidden = true;
+  sidePanel.style.cssText =
+    "width:320px;max-height:380px;overflow:auto;padding:12px;border-radius:12px;background:#f7f6f2;color:#1a1d24;font:13px/1.4 ui-sans-serif,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,0.18);border:1px solid #e4e1d8";
+
+  let sideMode: "history" | "journey" = "history";
+  let captureDestination: "copy" | "journey" = "journey";
 
   const setStatus = (msg: string, tone: StatusTone = "idle") => {
     if (!msg) {
@@ -105,19 +94,8 @@ export function mountCaptureUi(
     btn.title = label;
     btn.setAttribute("aria-label", label);
     btn.innerHTML = svg;
-    btn.style.cssText = [
-      "all:unset",
-      "box-sizing:border-box",
-      "display:inline-flex",
-      "align-items:center",
-      "justify-content:center",
-      "width:36px",
-      "height:36px",
-      "border-radius:10px",
-      "cursor:pointer",
-      "color:#f4f5f7",
-      "background:transparent",
-    ].join(";");
+    btn.style.cssText =
+      "all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;cursor:pointer;color:#f4f5f7";
     btn.addEventListener("mouseenter", () => {
       btn.style.background = "rgba(255,255,255,0.1)";
     });
@@ -128,16 +106,44 @@ export function mountCaptureUi(
     return btn;
   };
 
-  const runCapture = async (selector?: string) => {
-    setStatus("Capturing… paste into Figma with ⌘V / Ctrl+V", "busy");
+  const destSelect = document.createElement("select");
+  destSelect.setAttribute(DATA_H2D_IGNORE, "true");
+  destSelect.setAttribute("aria-label", "Capture destination");
+  destSelect.title = "Capture destination";
+  destSelect.innerHTML = `<option value="journey">Add to journey</option><option value="copy">Copy once</option>`;
+  destSelect.style.cssText =
+    "all:unset;box-sizing:border-box;max-width:118px;height:36px;padding:0 8px;border-radius:10px;background:rgba(255,255,255,0.08);color:#f4f5f7;font:500 11px/36px ui-sans-serif,system-ui,sans-serif;cursor:pointer";
+  destSelect.addEventListener("change", () => {
+    captureDestination = destSelect.value as "copy" | "journey";
+  });
+
+  const runCapture = async (selector: string, kind: "entire" | "component") => {
+    setStatus(
+      captureDestination === "journey"
+        ? "Capturing to journey…"
+        : "Capturing… paste into Figma with ⌘V / Ctrl+V",
+      "busy",
+    );
     try {
       await captureForClipboard({
         selector,
         delay: options.delay,
         suppressFigmaUi: options.suppressFigmaUi,
       });
-      setStatus("Copied for Figma — paste into an open file", "ok");
-      renderHistory();
+      if (captureDestination === "journey") {
+        const payload = await readClipboardPayload();
+        const journey = ensureActiveJourney();
+        addStepToJourney(journey.id, {
+          selector,
+          captureKind: kind,
+          payload,
+        });
+        setStatus("Added to journey — open Journey to place later", "ok");
+        if (sideMode === "journey" && !sidePanel.hidden) renderJourney();
+      } else {
+        setStatus("Copied for Figma — paste into an open file", "ok");
+      }
+      if (sideMode === "history" && !sidePanel.hidden) renderHistory();
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Capture failed";
       setStatus(msg, "err");
@@ -145,37 +151,164 @@ export function mountCaptureUi(
   };
 
   const renderHistory = () => {
+    sideMode = "history";
     const records = listHistory().slice().reverse();
-    historyPanel.replaceChildren();
-    const head = document.createElement("div");
-    head.style.cssText =
-      "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600";
-    head.innerHTML = `<span>History</span>`;
-    const clearBtn = document.createElement("button");
-    clearBtn.type = "button";
-    clearBtn.textContent = "Clear";
-    clearBtn.setAttribute(DATA_H2D_IGNORE, "true");
-    clearBtn.style.cssText =
-      "all:unset;cursor:pointer;font:500 12px system-ui;color:#0b6bcb";
-    clearBtn.addEventListener("click", () => {
+    sidePanel.replaceChildren();
+    sidePanel.appendChild(panelHeader("History", () => {
       clearHistory();
       renderHistory();
-    });
-    head.appendChild(clearBtn);
-    historyPanel.appendChild(head);
-
+    }, "Clear"));
     if (!records.length) {
-      const empty = document.createElement("p");
-      empty.style.margin = "0";
-      empty.style.color = "#5c6170";
-      empty.textContent = "No captures yet.";
-      historyPanel.appendChild(empty);
+      sidePanel.appendChild(emptyText("No captures yet."));
       return;
     }
+    for (const record of records) sidePanel.appendChild(historyItem(record));
+  };
 
-    for (const record of records) {
-      historyPanel.appendChild(historyItem(record));
+  const renderJourney = () => {
+    sideMode = "journey";
+    const journey = ensureActiveJourney();
+    sidePanel.replaceChildren();
+
+    const head = document.createElement("div");
+    head.setAttribute(DATA_H2D_IGNORE, "true");
+    head.style.cssText =
+      "display:flex;flex-direction:column;gap:8px;margin-bottom:10px";
+
+    const titleRow = document.createElement("div");
+    titleRow.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;font-weight:600";
+    titleRow.innerHTML = `<span>Journey</span>`;
+
+    const nameInput = document.createElement("input");
+    nameInput.setAttribute(DATA_H2D_IGNORE, "true");
+    nameInput.value = journey.name;
+    nameInput.style.cssText =
+      "width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px;border:1px solid #e4e1d8;font:inherit";
+    nameInput.addEventListener("change", () => {
+      renameJourney(journey.id, nameInput.value);
+    });
+
+    const notice = document.createElement("p");
+    notice.style.cssText = "margin:0;font-size:11px;color:#5c6170";
+    notice.textContent =
+      "Vault may include page content (PII). Stored locally. Paste-next writes one step to the clipboard.";
+
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
+    actions.append(
+      textBtn("Paste next", async () => {
+        const j = getActiveJourney();
+        if (!j) return;
+        const next = selectedSteps(j)[0];
+        if (!next) {
+          setStatus("No selected steps to paste", "err");
+          return;
+        }
+        try {
+          await writeClipboardPayload(next.payload);
+          setStatus(`Clipboard ready: ${next.label} — paste in Figma (⌘V)`, "ok");
+          setStepSelected(j.id, next.id, false);
+          renderJourney();
+        } catch (e) {
+          setStatus(e instanceof Error ? e.message : "Paste next failed", "err");
+        }
+      }),
+      textBtn("Paste all (guided)", async () => {
+        const j = getActiveJourney();
+        if (!j) return;
+        const steps = selectedSteps(j);
+        if (!steps.length) {
+          setStatus("No selected steps", "err");
+          return;
+        }
+        for (let i = 0; i < steps.length; i++) {
+          const step = steps[i]!;
+          await writeClipboardPayload(step.payload);
+          setStatus(
+            `Step ${i + 1}/${steps.length}: ${step.label} — paste in Figma, then OK`,
+            "busy",
+          );
+          const ok = window.confirm(
+            `Paste “${step.label}” into Figma now (⌘V / Ctrl+V), then click OK for the next step.`,
+          );
+          if (!ok) {
+            setStatus("Paste-all paused", "idle");
+            renderJourney();
+            return;
+          }
+          setStepSelected(j.id, step.id, false);
+        }
+        setStatus("All selected steps placed", "ok");
+        renderJourney();
+      }),
+    );
+
+    head.append(titleRow, nameInput, notice, actions);
+    sidePanel.appendChild(head);
+
+    const fresh = getActiveJourney()!;
+    if (!fresh.steps.length) {
+      sidePanel.appendChild(emptyText("No journey steps yet. Use Add to journey."));
+      return;
     }
+    for (const step of fresh.steps) {
+      sidePanel.appendChild(journeyStepRow(fresh, step.id));
+    }
+  };
+
+  const journeyStepRow = (journey: Journey, stepId: string) => {
+    const step = journey.steps.find((s) => s.id === stepId)!;
+    const row = document.createElement("div");
+    row.setAttribute(DATA_H2D_IGNORE, "true");
+    row.style.cssText =
+      "padding:8px 0;border-top:1px solid #e4e1d8;display:flex;flex-direction:column;gap:6px";
+
+    const top = document.createElement("div");
+    top.style.cssText = "display:flex;gap:8px;align-items:center";
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = step.selected;
+    check.setAttribute(DATA_H2D_IGNORE, "true");
+    check.addEventListener("change", () => {
+      setStepSelected(journey.id, step.id, check.checked);
+    });
+
+    const label = document.createElement("input");
+    label.value = step.label;
+    label.setAttribute(DATA_H2D_IGNORE, "true");
+    label.style.cssText =
+      "flex:1;border:1px solid #e4e1d8;border-radius:6px;padding:4px 6px;font:inherit";
+    label.addEventListener("change", () => {
+      renameStep(journey.id, step.id, label.value);
+    });
+
+    top.append(check, label);
+
+    const meta = document.createElement("div");
+    meta.style.cssText = "font-size:11px;color:#5c6170;word-break:break-all";
+    meta.textContent = `${step.captureKind} · ${step.selector}`;
+
+    const controls = document.createElement("div");
+    controls.style.cssText = "display:flex;gap:6px;flex-wrap:wrap";
+    controls.append(
+      textBtn("↑", () => {
+        reorderStep(journey.id, step.id, -1);
+        renderJourney();
+      }),
+      textBtn("↓", () => {
+        reorderStep(journey.id, step.id, 1);
+        renderJourney();
+      }),
+      textBtn("Drop", () => {
+        removeStep(journey.id, step.id);
+        renderJourney();
+      }),
+    );
+
+    row.append(top, meta, controls);
+    return row;
   };
 
   const historyItem = (record: HistoryRecord) => {
@@ -189,13 +322,7 @@ export function mountCaptureUi(
     const meta = document.createElement("div");
     meta.style.cssText = "font-size:11px;color:#5c6170;word-break:break-all";
     meta.textContent = `${record.selector} · ${new Date(record.capturedAt).toLocaleString()}`;
-    const copy = document.createElement("button");
-    copy.type = "button";
-    copy.textContent = "Copy provenance";
-    copy.setAttribute(DATA_H2D_IGNORE, "true");
-    copy.style.cssText =
-      "all:unset;cursor:pointer;font:500 12px system-ui;color:#0b6bcb;align-self:flex-start";
-    copy.addEventListener("click", async () => {
+    const copy = textBtn("Copy provenance", async () => {
       await navigator.clipboard.writeText(formatProvenanceMarkdown(record));
       setStatus("Provenance copied", "ok");
     });
@@ -204,14 +331,15 @@ export function mountCaptureUi(
   };
 
   bar.append(
+    destSelect,
     mkBtn("Entire screen", ICONS.camera, () => {
-      void runCapture("*");
+      void runCapture("*", "entire");
     }),
     mkBtn("Select element", ICONS.crosshair, async () => {
       setStatus("Pick an element…", "busy");
       try {
         const { selector } = await startElementPicker();
-        await runCapture(selector);
+        await runCapture(selector, "component");
       } catch (e) {
         const code = (e as { code?: string })?.code;
         if (code === "picker-cancelled") {
@@ -221,14 +349,50 @@ export function mountCaptureUi(
         setStatus(e instanceof Error ? e.message : "Picker failed", "err");
       }
     }),
+    mkBtn("Journey", ICONS.journey, () => {
+      setStatus("");
+      const open = sidePanel.hidden || sideMode !== "journey";
+      sidePanel.hidden = !open;
+      if (open) renderJourney();
+    }),
     mkBtn("History", ICONS.history, () => {
       setStatus("");
-      historyPanel.hidden = !historyPanel.hidden;
-      if (!historyPanel.hidden) renderHistory();
+      const open = sidePanel.hidden || sideMode !== "history";
+      sidePanel.hidden = !open;
+      if (open) renderHistory();
     }),
   );
 
-  panel.append(status, historyPanel, bar);
+  panel.append(status, sidePanel, bar);
   root.appendChild(panel);
   return { setStatus };
+}
+
+function panelHeader(title: string, onClear: () => void, clearLabel: string) {
+  const head = document.createElement("div");
+  head.setAttribute(DATA_H2D_IGNORE, "true");
+  head.style.cssText =
+    "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600";
+  head.innerHTML = `<span>${title}</span>`;
+  head.appendChild(textBtn(clearLabel, onClear));
+  return head;
+}
+
+function emptyText(msg: string) {
+  const empty = document.createElement("p");
+  empty.style.margin = "0";
+  empty.style.color = "#5c6170";
+  empty.textContent = msg;
+  return empty;
+}
+
+function textBtn(label: string, onClick: () => void) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = label;
+  btn.setAttribute(DATA_H2D_IGNORE, "true");
+  btn.style.cssText =
+    "all:unset;cursor:pointer;font:500 12px system-ui;color:#0b6bcb;padding:2px 4px";
+  btn.addEventListener("click", onClick);
+  return btn;
 }

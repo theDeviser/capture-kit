@@ -73,8 +73,9 @@ export function App() {
         <h2>Live demo</h2>
         <p className="sub">
           Capture is force-enabled on this page. Use the floating control
-          (bottom-right): entire screen or select element, then paste into Figma
-          with ⌘V / Ctrl+V.
+          (bottom-right): choose <strong>Add to journey</strong> or{" "}
+          <strong>Copy once</strong>, then entire screen or select element.
+          Open <strong>Journey</strong> to review and paste-next into Figma.
         </p>
         <div className="demo-frame" data-demo-surface="true">
           <h3>Sample product surface</h3>
@@ -204,6 +205,10 @@ export function App() {
           <li>
             <strong>0.1.0</strong> — Core allowlist, picker, history; floating
             capture UI; live demo with <code>force: true</code>.
+          </li>
+          <li>
+            <strong>0.2.0</strong> — Journey Clipboard Vault: multi-step Mode A
+            memory, review, paste-next / guided paste-all.
           </li>
         </ul>
       </section>
