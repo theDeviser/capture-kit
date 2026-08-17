@@ -7,9 +7,9 @@ Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-jou
 |-------|------|--------|-------|
 | **−1** | Bootstrap (docs, agent OS, git, folder scaffold) | **complete** | Pushed to `origin/main` |
 | **0** | Foundations (core + npm + marketing site) | **complete** | Temp name `@canvaskit/capture`; npm publish deferred |
-| **0.5** | Journey Clipboard Vault MVP | **complete** | write-intercept + Journey Manager; HITL J8 pending |
+| **0.5** | Journey Clipboard Vault MVP | **complete** | store/replay OK; one-shot multi-paste = backlog; HITL J8 pending |
 | **1** | Framework DX | **complete** | vite-plugin, next, react; Alt+Shift+C; 5 stacks |
-| **2** | Anywhere capture (extension) | not started | |
+| **2** | Anywhere capture (extension) | **in progress** | MV3 scaffold |
 | **3** | Agents & batch (CLI + skills) | not started | |
 | **4** | Fidelity & power | not started | Guided auto-walk / plugin DnD = stretch |
 

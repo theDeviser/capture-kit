@@ -76,7 +76,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
           onClick={() => void onCursor()}
           aria-haspopup="dialog"
         >
-          <CursorGlyph />
+          <img src="/icons/cursor.svg" alt="" width={16} height={16} className="agent-btn-icon" />
           <span>Add to Cursor</span>
         </button>
         <button
@@ -85,7 +85,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
           onClick={() => void onClaude()}
           aria-haspopup="dialog"
         >
-          <ClaudeGlyph />
+          <img src="/icons/claude.svg" alt="" width={16} height={16} className="agent-btn-icon" />
           <span>Add to Claude Code</span>
         </button>
       </div>
@@ -165,27 +165,5 @@ export function AgentInstallButtons({ compact = false }: Props) {
         </div>
       )}
     </>
-  );
-}
-
-function CursorGlyph() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M4 4h7.5L20 20h-7.5L4 4zm9.2 0H20v7.2L9.2 4z"
-      />
-    </svg>
-  );
-}
-
-function ClaudeGlyph() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 2c.6 0 1.1.3 1.4.9l8.2 16.2c.6 1.2-.3 2.6-1.6 2.6H3.9c-1.3 0-2.2-1.4-1.6-2.6L10.6 2.9c.3-.6.8-.9 1.4-.9zm0 5.2L6.2 18h11.6L12 7.2z"
-      />
-    </svg>
   );
 }

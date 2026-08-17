@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@9.15.0",
   "scripts": {
-    "build": "pnpm --filter @canvaskit/core build && pnpm --filter @canvaskit/capture build && pnpm --filter @canvaskit/vite-plugin build && pnpm --filter @canvaskit/react build && pnpm --filter @canvaskit/next build && pnpm --filter @canvaskit/web build",
+    "build": "pnpm --filter @canvaskit/core build && pnpm --filter @canvaskit/capture build && pnpm --filter @canvaskit/vite-plugin build && pnpm --filter @canvaskit/react build && pnpm --filter @canvaskit/next build && pnpm --filter @canvaskit/extension build && pnpm --filter @canvaskit/web build",
     "test": "pnpm --filter @canvaskit/core test && pnpm --filter @canvaskit/capture test && pnpm --filter @canvaskit/vite-plugin test",
     "dev:web": "pnpm --filter @canvaskit/web dev",
     "typecheck": "pnpm --filter @canvaskit/core typecheck && pnpm --filter @canvaskit/capture typecheck && pnpm --filter @canvaskit/vite-plugin typecheck && pnpm --filter @canvaskit/react typecheck && pnpm --filter @canvaskit/next typecheck && pnpm --filter @canvaskit/web typecheck"

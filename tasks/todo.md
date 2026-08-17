@@ -1,11 +1,10 @@
-# Current todo — feature/phase-1-framework-dx
+# Current todo — feature/marketing-landing-v2
 
 ## Checklist
 
-- [x] Vite / Next / React packages
-- [x] Hotkey + theme + SPA rebind on capture
-- [x] Five stack install guides on apps/web
-- [x] Tests + build
-- [x] Chrome smoke (tabs + FAB)
-- [x] Update remaining.md / test-cases.md / phases.md
-- [x] Merge to main
+- [x] Journey paste-next honest copy + backlog compose-one
+- [x] cursor.svg + claude.svg + AgentInstallButtons; no Sparkles
+- [x] `/playground` multi-page demo
+- [x] Landing redesign v2
+- [x] Phase 2 extension scaffold
+- [x] Chrome verify + merge

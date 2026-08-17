@@ -2,15 +2,19 @@ import { StrictMode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { initCapture, destroy } from "@canvaskit/capture";
 import { App } from "./App";
+import { Playground } from "./Playground";
+import { usePathname } from "./router";
 import "./styles.css";
 
 function Root() {
+  const path = usePathname();
+
   useEffect(() => {
     initCapture({ force: true, position: "bottom-right" });
     return () => destroy();
-  }, []);
+  }, [path]);
 
-  return <App />;
+  return path === "/playground" ? <Playground /> : <App />;
 }
 
 createRoot(document.getElementById("root")!).render(

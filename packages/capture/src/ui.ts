@@ -210,7 +210,7 @@ export function mountCaptureUi(
     const notice = document.createElement("p");
     notice.style.cssText = "margin:0;font-size:11px;color:#5c6170";
     notice.textContent =
-      "Vault may include page content (PII). Stored locally. Paste-next writes one step to the clipboard.";
+      "Vault may include page content (PII). Stored locally. The OS clipboard holds one Figma payload at a time — use Paste next, switch to Figma, ⌘V / Ctrl+V, then repeat.";
 
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";

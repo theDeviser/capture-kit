@@ -4,28 +4,30 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 
 ## Phase 0.5 — Journey Clipboard Vault
 
-- [x] Unsanitized `clipboard.read` + Figma payload validation
-- [x] Resolve Mode A when Figma clipboard.write completes (UI promise hang)
-- [x] Intercept write payload for journey (no clipboard-read required)
+- [x] Store/replay Mode A payloads + Journey Manager + paste-next / guided paste-all
 - [x] Chrome J1–J7 real capture path
 - [ ] HITL J8 — human confirms Figma paste editability
-- [x] Mark Phase 0.5 complete in `phases.md` (agent DoD; J8 noted pending)
+- [x] Honest UX: one OS clipboard slot; Paste next → Figma ⌘V → repeat
+- [ ] **Backlog:** Compose N steps into **one** clipboard (user expectation: one paste for whole journey) — Phase 4 adjacent
+- [ ] **Backlog:** Unattended paste-all / Accessibility automation
 
 ## Phase 1 — Framework DX
 
-- [x] Vite plugin (`@canvaskit/vite-plugin`)
-- [x] Next helper (`@canvaskit/next`)
-- [x] React helper (`@canvaskit/react`)
-- [x] Configurable hotkey (default Alt+Shift+C; never Ctrl/Cmd+C)
-- [x] Theme / position options
-- [x] SPA rebind (`pushState` / `replaceState` / `popstate`)
-- [x] Docs site: 5 stack install guides
+- [x] Vite / Next / React helpers, hotkey, SPA rebind, 5 stack guides
+
+## Marketing / docs (current)
+
+- [x] Landing redesign v2
+- [x] `/playground` multi-page demo
+- [x] Cursor + Claude SVG agent icons
 
 ## Phase 2 — Anywhere capture
 
-- [ ] Chrome MV3 extension (Strategy A)
+- [x] Chrome MV3 extension scaffold (Strategy A inject)
 - [ ] Deep-link “Add to Chrome” from docs
 - [ ] Shared history schema with kit
+- [ ] Element picker parity + Journey host decision
+- [ ] Web Store listing + privacy policy
 
 ## Phase 3 — Agents & batch
 
@@ -35,15 +37,15 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 
 ## Phase 4 — Fidelity & power
 
+- [ ] Compose N payloads into one clipboard
 - [ ] Guided auto-walk (stretch)
 - [ ] Figma plugin DnD (stretch)
 
 ## Deferred / explicit non-goals (near-term)
 
 - [ ] Capture FAB visual redesign
-- [ ] `npm publish` / final package rename
+- [ ] `npm publish` / final package rename (note: capturekit.dev is a different Screenshot API product)
 - [ ] Mode B MCP server + true Cursor MCP install deeplink
-- [ ] Compose N payloads into one clipboard
 - [ ] Cloud / team vault
 - [ ] AI redesign layer
 - [ ] Invented Figma MCP blob import

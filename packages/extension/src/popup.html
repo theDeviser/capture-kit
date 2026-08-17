@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Capture Kit</title>
+    <style>
+      body {
+        font: 13px/1.4 system-ui, sans-serif;
+        margin: 0;
+        padding: 12px;
+        width: 220px;
+        color: #161411;
+        background: #f4f2ec;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 10px;
+        color: #5c574e;
+        font-size: 12px;
+      }
+      button {
+        width: 100%;
+        margin-bottom: 6px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #d5cfc2;
+        background: #0d6e6e;
+        color: #f4fbfb;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: transparent;
+        color: #161411;
+      }
+      .status {
+        font-size: 11px;
+        color: #5c574e;
+        min-height: 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Capture Kit</h1>
+    <p>Strategy A scaffold — inject Figma capture on the active tab.</p>
+    <button type="button" id="entire">Entire screen</button>
+    <button type="button" id="select" class="secondary">Select element</button>
+    <p class="status" id="status"></p>
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

@@ -21,3 +21,6 @@
 | P1-U1 | 1 | Hotkey Alt+Shift+C; reject plain Cmd+C | unit | 2026-08-17 | pass | options.test.ts |
 | P1-U2 | 1 | Vite plugin injects /auto in serve | unit | 2026-08-17 | pass | vite-plugin |
 | P1-C1 | 1 | Install tabs = 5 stacks; FAB + journey dest; 0.3.0 | Chrome | 2026-08-17 | pass | Next/Vite/Remix/Vue/HTML |
+| MKT-C1 | mkt | Landing v2: hero brand, no Sparkles, agent SVG icons | Chrome | 2026-08-17 | pass | brand + icons + FAB |
+| MKT-C2 | mkt | `/playground` Checkout surface + FAB | Chrome | 2026-08-17 | pass | Screen B · journey dest |
+| EXT-B1 | 2 | Extension dist builds (load unpacked) | build | 2026-08-17 | pass | packages/extension/dist |
