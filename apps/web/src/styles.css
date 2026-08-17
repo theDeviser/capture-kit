@@ -304,6 +304,94 @@ button,
   font-size: 0.9rem;
 }
 
+.agent-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.agent-btns-compact {
+  margin-top: 0.85rem;
+}
+
+.agent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-weight: 650;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.agent-btn-cursor {
+  background: #141414;
+  color: #f5f5f5;
+  border-color: #2a2a2a;
+}
+
+.agent-btn-cursor:hover {
+  background: #1f1f1f;
+}
+
+.agent-btn-claude {
+  background: #d97757;
+  color: #1a120f;
+  border-color: #c4684a;
+}
+
+.agent-btn-claude:hover {
+  filter: brightness(1.05);
+}
+
+.agent-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  background: rgba(18, 20, 26, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.agent-modal {
+  width: min(480px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.agent-modal h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.agent-modal ol {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--ink-muted);
+}
+
+.agent-modal-pre {
+  max-height: 120px;
+  font-size: 0.72rem;
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.agent-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 @media (max-width: 640px) {
   .hero {
     min-height: auto;

@@ -8,12 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PACKAGE_NAME } from "@canvaskit/capture";
-
-const AGENT_PROMPT = `Install ${PACKAGE_NAME} as a devDependency.
-Add: import '${PACKAGE_NAME}/auto' to the app entry (dev only),
-OR call initCapture() from '${PACKAGE_NAME}'.
-Confirm the capture button appears on localhost and can capture
-entire screen or a selected element for paste into Figma.`;
+import { AGENT_PROMPT, AgentInstallButtons } from "./AgentInstallButtons";
 
 const INSTALL: Record<string, string> = {
   Next: `// app entry (development only)
@@ -71,6 +66,7 @@ export function App() {
             Install {PACKAGE_NAME}
           </a>
         </div>
+        <AgentInstallButtons compact />
       </section>
 
       <section className="section" id="demo">
@@ -137,12 +133,13 @@ export function App() {
       </section>
 
       <section className="section" id="agent">
-        <h2>Agent prompt</h2>
+        <h2>Add to your coding agent</h2>
         <p className="sub">
-          Paste into Cursor, Claude, or Copilot to wire the kit in under five
-          minutes.
+          One-click paths for Cursor and Claude Code, plus a copyable prompt for
+          any agent.
         </p>
-        <div className="prompt-wrap">
+        <AgentInstallButtons />
+        <div className="prompt-wrap" style={{ marginTop: "1.25rem" }}>
           <button
             type="button"
             className="copy-btn"

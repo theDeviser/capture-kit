@@ -1,6 +1,6 @@
-# Cursor agent skill
+# Cursor skill
 
-Installable skill markdown for Cursor agents (“capture this page” / kit wiring).
+Installable skill for Cursor agents (“capture this page” / kit wiring).
 
-- **Owning PRD:** [figma-docs/04-cli-and-agent-skills.md](../../figma-docs/04-cli-and-agent-skills.md), prompt copy in [05](../../figma-docs/05-marketing-docs-site.md)
-- **Status:** not started — **Phase 3**
+- **Status:** Phase product — hosted at `/skills/cursor/SKILL.md` on the marketing site
+- See `SKILL.md` in this folder

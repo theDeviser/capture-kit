@@ -1,6 +1,6 @@
-# Claude agent skill
+# Claude Code skill
 
-Installable skill markdown for Claude-based agents.
+Installable skill for Claude Code.
 
-- **Owning PRD:** [figma-docs/04-cli-and-agent-skills.md](../../figma-docs/04-cli-and-agent-skills.md)
-- **Status:** not started — **Phase 3**
+- **Status:** Phase product — hosted at `/skills/claude/SKILL.md` on the marketing site
+- See `SKILL.md` in this folder
