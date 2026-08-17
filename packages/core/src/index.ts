@@ -1,5 +1,5 @@
 export { isAllowlistedHost, isCurrentHostAllowlisted } from "./allowlist.js";
-export { captureForClipboard } from "./capture.js";
+export { captureForClipboard, consumeInterceptedClipboardPayload } from "./capture.js";
 export {
   DATA_H2D_IGNORE,
   EVENT_ERROR,
@@ -9,6 +9,8 @@ export {
   HISTORY_STORAGE_KEY,
 } from "./constants.js";
 export {
+  assertFigmaClipboardPayload,
+  isFigmaClipboardPayload,
   readClipboardPayload,
   writeClipboardPayload,
 } from "./clipboardPayload.js";

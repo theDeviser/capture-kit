@@ -1,0 +1,20 @@
+# Executed test cases
+
+| ID | Phase | Description | Method | Date | Result | Notes |
+|----|-------|-------------|--------|------|--------|-------|
+| P0-U1 | 0 | Core allowlist / prodGate / loadScript / history | unit | 2026-08-17 | pass | packages/core |
+| P0-C1 | 0 | Marketing demo FAB mounts with force | Chrome | 2026-08-17 | pass | Phase 0 ship |
+| PS1 | product | No GitHub / MIT on site; proprietary footer | Chrome | 2026-08-17 | pass | feature/product-surface |
+| AB1 | agents | Add to Cursor modal + Claude deeplink path | Chrome | 2026-08-17 | pass | feature/agent-install-buttons |
+| V0-U1 | 0.5 | Vault append / order / soft cap | unit | 2026-08-17 | pass | vault.test.ts |
+| V0-C0 | 0.5 | Journey panel with **seeded** localStorage steps | Chrome | 2026-08-17 | **insufficient** | Did not run capture.js → clipboard → vault |
+| J-U1 | 0.5 | Unsanitized read + Figma marker validation | unit | 2026-08-17 | pass | clipboardPayload.test.ts |
+| J-U2 | 0.5 | captureForClipboard resolves on write; intercepts HTML | unit | 2026-08-17 | pass | capture.test.ts |
+| J1 | 0.5 | Copy once Entire screen — no journey step | Chrome | 2026-08-17 | pass | status Copied; steps stayed 3 |
+| J2 | 0.5 | Add to journey ×3 (real capture.js) | Chrome | 2026-08-17 | pass | Screen 1–3 |
+| J3 | 0.5 | Vault HTML contains data-h2d | Chrome | 2026-08-17 | pass | ~151KB HTML each |
+| J4 | 0.5 | Reorder / rename persist after reload | Chrome | 2026-08-17 | pass | Checkout flow; Screen 2/1/3 |
+| J5 | 0.5 | Paste next restores data-h2d clipboard | Chrome | 2026-08-17 | pass | wroteHasH2d; Clipboard ready |
+| J6 | 0.5 | Paste all guided coach | Chrome | 2026-08-17 | pass | All selected steps placed |
+| J7 | 0.5 | Agent buttons + FAB; no GitHub | Chrome | 2026-08-17 | pass | 4 agent buttons |
+| J8 | 0.5 | Paste restored step into Figma (editable) | HITL | 2026-08-17 | **pending** | Human must confirm in Figma |

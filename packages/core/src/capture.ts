@@ -1,4 +1,5 @@
 import { emitError, emitHistory, emitSuccess } from "./events.js";
+import type { JourneyClipboardPayload } from "./vaultTypes.js";
 import {
   appendHistory,
   createHistoryRecord,
@@ -14,6 +15,105 @@ function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+let lastInterceptedPayload: JourneyClipboardPayload | null = null;
+
+/** Consume payload captured during the last Mode A clipboard.write (journey path). */
+export function consumeInterceptedClipboardPayload(): JourneyClipboardPayload | null {
+  const payload = lastInterceptedPayload;
+  lastInterceptedPayload = null;
+  return payload;
+}
+
+function bufferToBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]!);
+  return btoa(binary);
+}
+
+async function payloadFromWriteArgs(
+  items: ClipboardItems | ClipboardItem[],
+): Promise<JourneyClipboardPayload> {
+  const byMimeType: Record<string, string> = {};
+  for (const item of items) {
+    for (const type of item.types) {
+      const blob = await item.getType(type);
+      const buf =
+        typeof blob.arrayBuffer === "function"
+          ? await blob.arrayBuffer()
+          : await new Response(blob).arrayBuffer();
+      byMimeType[type] = bufferToBase64(buf);
+    }
+  }
+  return { byMimeType };
+}
+
+/**
+ * Figma's captureForDesign resolves its returned promise only after the user
+ * dismisses the post-capture toolbar — but the clipboard write finishes earlier.
+ * Race clipboard.write completion so Mode A / journey can continue.
+ * Also intercepts the written payload so journey storage needs no clipboard-read.
+ */
+function waitForClipboardWrite(timeoutMs: number): {
+  promise: Promise<void>;
+  restore: () => void;
+} {
+  const clipboard = navigator.clipboard;
+  if (!clipboard?.write) {
+    return {
+      promise: Promise.reject(
+        Object.assign(new Error("Clipboard write is not available"), {
+          code: "clipboard-denied" as const,
+        }),
+      ),
+      restore: () => undefined,
+    };
+  }
+
+  const original = clipboard.write.bind(clipboard);
+  let restored = false;
+  const restore = () => {
+    if (restored) return;
+    restored = true;
+    clipboard.write = original;
+  };
+
+  const promise = new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      restore();
+      reject(
+        Object.assign(
+          new Error("Timed out waiting for Figma to write the clipboard"),
+          { code: "capture-failed" as const },
+        ),
+      );
+    }, timeoutMs);
+
+    clipboard.write = (async (...args: Parameters<Clipboard["write"]>) => {
+      try {
+        const [items] = args;
+        try {
+          lastInterceptedPayload = await payloadFromWriteArgs(items);
+        } catch {
+          lastInterceptedPayload = null;
+        }
+        const result = await original(...args);
+        clearTimeout(timer);
+        restore();
+        resolve();
+        return result;
+      } catch (err) {
+        clearTimeout(timer);
+        restore();
+        reject(err);
+        throw err;
+      }
+    }) as Clipboard["write"];
+  });
+
+  return { promise, restore };
+}
+
 /**
  * Mode A: run Figma captureForDesign into the system clipboard.
  */
@@ -23,6 +123,7 @@ export async function captureForClipboard(
   const captureId = options.captureId ?? randomCaptureId();
   const selector = options.selector ?? "*";
   const delay = options.delay ?? 0;
+  lastInterceptedPayload = null;
 
   try {
     await loadCaptureScript();
@@ -49,15 +150,34 @@ export async function captureForClipboard(
     throw Object.assign(new Error(detail.message), detail);
   }
 
+  const { promise: writeDone, restore } = waitForClipboardWrite(90_000);
+
   try {
-    await Promise.resolve(
+    const apiPromise = Promise.resolve(
       api({
         captureId,
-        selector: selector === "*" ? undefined : selector,
+        // Figma defaults selector to "body" for full-page Mode A.
+        selector: selector === "*" ? "body" : selector,
         endpoint: options.endpoint,
       }),
-    );
+    ).then((result) => {
+      if (
+        result &&
+        typeof result === "object" &&
+        "success" in result &&
+        (result as { success?: boolean }).success === false
+      ) {
+        const errMsg =
+          (result as { error?: string }).error || "Capture failed";
+        throw Object.assign(new Error(errMsg), { code: "capture-failed" });
+      }
+      return result;
+    });
+
+    // Prefer clipboard write completion; ignore hanging post-capture UI promise.
+    await Promise.race([writeDone, apiPromise.then(() => writeDone)]);
   } catch (cause) {
+    restore();
     const msg = cause instanceof Error ? cause.message : String(cause);
     const clipboardDenied =
       /clipboard|permission|notallowed/i.test(msg) ||
@@ -73,6 +193,8 @@ export async function captureForClipboard(
     };
     emitError(detail);
     throw Object.assign(new Error(detail.message), detail);
+  } finally {
+    restore();
   }
 
   const record = createHistoryRecord({

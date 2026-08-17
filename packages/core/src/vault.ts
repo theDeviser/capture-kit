@@ -22,7 +22,20 @@ function loadAll(): Journey[] {
 
 function saveAll(journeys: Journey[]): void {
   if (typeof localStorage === "undefined") return;
-  localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(journeys));
+  try {
+    localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(journeys));
+  } catch (err) {
+    const name = err instanceof DOMException ? err.name : "";
+    if (name === "QuotaExceededError" || /quota/i.test(String(err))) {
+      throw Object.assign(
+        new Error(
+          "Journey vault is full (browser storage quota). Drop steps or clear the journey.",
+        ),
+        { code: "vault-quota" as const, cause: err },
+      );
+    }
+    throw err;
+  }
 }
 
 export function listJourneys(): Journey[] {

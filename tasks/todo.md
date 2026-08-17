@@ -1,18 +1,12 @@
-# Current todo — feature/journey-vault (Phase 0.5)
+# Current todo — fix/journey-clipboard-fidelity
 
 ## Checklist
 
-- [x] Core vault store + clipboard payload APIs + tests
-- [x] Capture UI: Add to journey / Copy once + Journey Manager (paste-next, reorder, select, drop)
-- [x] Marketing demo copy + changelog 0.2.0 (no GitHub)
-- [x] `pnpm test` + `pnpm build` green
-- [x] Chrome verify journeys (vault panel, paste-next, Copy once, agent buttons, FAB)
-- [x] Mark Phase 0.5 complete; PR merge to main
-
-## Chrome verify (2026-08-17)
-
-- FAB: destination Add to journey / Copy once; Entire / Select / Journey / History
-- Journey panel: rename, PII notice, Paste next / Paste all, step list with ↑↓ Drop
-- Seeded 3 steps → Paste next → status “Clipboard ready: Cart”; Cart deselected
-- Copy once selectable; Add to Cursor / Add to Claude Code still present; no GitHub links
-- `data-h2d-ignore` present on kit chrome (32 nodes)
+- [x] Unsanitized clipboard read + Figma payload assert
+- [x] Intercept clipboard.write (Figma UI promise hang) + journey store without clipboard-read
+- [x] Quota / clipboard-denied messaging
+- [x] Unit tests for clipboard fidelity + capture hang fix
+- [x] Chrome J1–J7
+- [x] Note J8 HITL pending human
+- [x] Create tasks/remaining.md + tasks/test-cases.md
+- [x] Merge to main

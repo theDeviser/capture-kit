@@ -1,8 +1,10 @@
 import {
   DATA_H2D_IGNORE,
   addStepToJourney,
+  assertFigmaClipboardPayload,
   captureForClipboard,
   clearHistory,
+  consumeInterceptedClipboardPayload,
   ensureActiveJourney,
   formatProvenanceMarkdown,
   getActiveJourney,
@@ -131,7 +133,10 @@ export function mountCaptureUi(
         suppressFigmaUi: options.suppressFigmaUi,
       });
       if (captureDestination === "journey") {
-        const payload = await readClipboardPayload();
+        const intercepted = consumeInterceptedClipboardPayload();
+        const payload =
+          intercepted ?? (await readClipboardPayload());
+        assertFigmaClipboardPayload(payload);
         const journey = ensureActiveJourney();
         addStepToJourney(journey.id, {
           selector,
@@ -145,8 +150,21 @@ export function mountCaptureUi(
       }
       if (sideMode === "history" && !sidePanel.hidden) renderHistory();
     } catch (e) {
+      const code =
+        e && typeof e === "object" && "code" in e
+          ? String((e as { code?: string }).code)
+          : "";
       const msg = e instanceof Error ? e.message : "Capture failed";
-      setStatus(msg, "err");
+      if (code === "clipboard-denied") {
+        setStatus(
+          "Allow clipboard access to save journey steps (browser permission).",
+          "err",
+        );
+      } else if (code === "vault-full" || code === "vault-quota") {
+        setStatus(msg, "err");
+      } else {
+        setStatus(msg, "err");
+      }
     }
   };
 
