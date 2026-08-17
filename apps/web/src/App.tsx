@@ -11,15 +11,38 @@ import { PACKAGE_NAME } from "@canvaskit/capture";
 import { AGENT_PROMPT, AgentInstallButtons } from "./AgentInstallButtons";
 
 const INSTALL: Record<string, string> = {
-  Next: `// app entry (development only)
-import '${PACKAGE_NAME}/auto'`,
-  "Vite React": `// main.tsx
-import '${PACKAGE_NAME}/auto'`,
+  Next: `// next.config.ts
+import { withCanvasCapture } from '@canvaskit/next'
+export default withCanvasCapture({})
+
+// app/providers.tsx (client)
+'use client'
+import { CanvasCapture } from '@canvaskit/next/client'
+export function Providers({ children }) {
+  return (<><CanvasCapture />{children}</>)
+}`,
+  "Vite React": `// vite.config.ts
+import { canvasCapture } from '@canvaskit/vite-plugin'
+export default defineConfig({ plugins: [react(), canvasCapture()] })
+
+// or main.tsx
+import '@canvaskit/capture/auto'`,
+  Remix: `// app/root.tsx (development)
+import { useEffect } from 'react'
+import { initCapture, destroy } from '@canvaskit/capture'
+
+export default function App() {
+  useEffect(() => {
+    initCapture()
+    return () => destroy()
+  }, [])
+  return <Outlet />
+}`,
   Vue: `// main.ts
-import '${PACKAGE_NAME}/auto'`,
+import '@canvaskit/capture/auto'`,
   "Plain HTML": `<script type="module">
-  import { initCapture } from 'https://esm.sh/${PACKAGE_NAME}'
-  initCapture({ force: true })
+  import { initCapture } from 'https://esm.sh/@canvaskit/capture'
+  initCapture({ force: true, hotkey: 'Alt+Shift+C' })
 </script>`,
 };
 
@@ -105,6 +128,9 @@ export function App() {
         <p className="sub">
           Package <code>{PACKAGE_NAME}</code>. Use as a devDependency; production
           is a no-op unless <code>force</code> or <code>CANVAS_CAPTURE=1</code>.
+          Default hotkey: <code>Alt+Shift+C</code> (never steals Ctrl/Cmd+C). Vite
+          plugin and Next helpers available as{" "}
+          <code>@canvaskit/vite-plugin</code> / <code>@canvaskit/next</code>.
         </p>
         <div className="tabs" role="tablist" aria-label="Framework">
           {Object.keys(INSTALL).map((name) => (
@@ -209,6 +235,10 @@ export function App() {
           <li>
             <strong>0.2.0</strong> — Journey Clipboard Vault: multi-step Mode A
             memory, review, paste-next / guided paste-all.
+          </li>
+          <li>
+            <strong>0.3.0</strong> — Framework DX: Vite plugin, Next + React
+            helpers, Alt+Shift+C hotkey, SPA rebind, five stack install guides.
           </li>
         </ul>
       </section>

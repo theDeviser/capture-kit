@@ -13,13 +13,13 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 
 ## Phase 1 — Framework DX
 
-- [ ] Vite plugin (`@canvaskit/capture/vite` or `packages/vite-plugin`)
-- [ ] Next helper (`packages/next`)
-- [ ] React helper (`packages/react`)
-- [ ] Configurable hotkey (default Alt+Shift+C; never Ctrl/Cmd+C)
-- [ ] Theme / position options
-- [ ] SPA rebind (`pushState` / `replaceState` / `popstate`)
-- [ ] Docs site: 5 stack install guides
+- [x] Vite plugin (`@canvaskit/vite-plugin`)
+- [x] Next helper (`@canvaskit/next`)
+- [x] React helper (`@canvaskit/react`)
+- [x] Configurable hotkey (default Alt+Shift+C; never Ctrl/Cmd+C)
+- [x] Theme / position options
+- [x] SPA rebind (`pushState` / `replaceState` / `popstate`)
+- [x] Docs site: 5 stack install guides
 
 ## Phase 2 — Anywhere capture
 
@@ -47,3 +47,4 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 - [ ] Cloud / team vault
 - [ ] AI redesign layer
 - [ ] Invented Figma MCP blob import
+- [ ] Webpack / Astro plugins (OPEN in docs)

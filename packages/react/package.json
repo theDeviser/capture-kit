@@ -1,0 +1,33 @@
+{
+  "name": "@canvaskit/react",
+  "version": "0.1.0",
+  "description": "React helpers for Canvas Capture Kit",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "react": ">=18",
+    "@canvaskit/capture": ">=0.1.0"
+  },
+  "devDependencies": {
+    "@canvaskit/capture": "workspace:*",
+    "@types/react": "^19.0.8",
+    "react": "^19.0.0",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3"
+  }
+}

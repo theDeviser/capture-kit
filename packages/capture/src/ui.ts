@@ -66,7 +66,7 @@ export function mountCaptureUi(
   bar.setAttribute("role", "toolbar");
   bar.setAttribute("aria-label", "Capture Kit");
   bar.style.cssText =
-    "display:flex;gap:6px;padding:8px;border-radius:14px;background:#12141a;color:#f4f5f7;box-shadow:0 8px 28px rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.08)";
+    "display:flex;gap:6px;padding:8px;border-radius:14px;background:var(--ck-surface,#12141a);color:var(--ck-fg,#f4f5f7);box-shadow:0 8px 28px rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.08)";
 
   const sidePanel = document.createElement("div");
   sidePanel.setAttribute(DATA_H2D_IGNORE, "true");

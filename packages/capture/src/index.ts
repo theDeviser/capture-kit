@@ -1,6 +1,6 @@
 export { PACKAGE_NAME } from "./packageName.js";
 export { captureNow, destroy, initCapture, isCaptureActive } from "./init.js";
-export type { InitCaptureOptions } from "./types.js";
+export type { InitCaptureOptions, CaptureTheme, CapturePosition } from "./types.js";
 
 export {
   EVENT_ERROR,

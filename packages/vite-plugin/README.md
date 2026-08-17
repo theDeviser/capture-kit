@@ -1,6 +1,15 @@
-# `@canvaskit/capture/vite`
+# `@canvaskit/vite-plugin`
 
-Dev-only Vite plugin to inject `/auto` capture.
+Dev-only Vite plugin that injects `@canvaskit/capture/auto`.
+
+```ts
+// vite.config.ts
+import { canvasCapture } from '@canvaskit/vite-plugin'
+
+export default defineConfig({
+  plugins: [canvasCapture()],
+})
+```
 
 - **Owning PRD:** [figma-docs/02-npm-kit.md](../../figma-docs/02-npm-kit.md)
-- **Status:** not started — **Phase 1**
+- **Status:** Phase 1

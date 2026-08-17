@@ -1,0 +1,40 @@
+{
+  "name": "@canvaskit/next",
+  "version": "0.1.0",
+  "description": "Next.js helpers for Canvas Capture Kit",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js",
+      "require": "./dist/client.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18",
+    "@canvaskit/capture": ">=0.1.0"
+  },
+  "devDependencies": {
+    "@canvaskit/capture": "workspace:*",
+    "@types/react": "^19.0.8",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3"
+  }
+}

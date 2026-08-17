@@ -18,3 +18,6 @@
 | J6 | 0.5 | Paste all guided coach | Chrome | 2026-08-17 | pass | All selected steps placed |
 | J7 | 0.5 | Agent buttons + FAB; no GitHub | Chrome | 2026-08-17 | pass | 4 agent buttons |
 | J8 | 0.5 | Paste restored step into Figma (editable) | HITL | 2026-08-17 | **pending** | Human must confirm in Figma |
+| P1-U1 | 1 | Hotkey Alt+Shift+C; reject plain Cmd+C | unit | 2026-08-17 | pass | options.test.ts |
+| P1-U2 | 1 | Vite plugin injects /auto in serve | unit | 2026-08-17 | pass | vite-plugin |
+| P1-C1 | 1 | Install tabs = 5 stacks; FAB + journey dest; 0.3.0 | Chrome | 2026-08-17 | pass | Next/Vite/Remix/Vue/HTML |
