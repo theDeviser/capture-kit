@@ -17,7 +17,7 @@ This document owns the product vision: what Canvas Capture Kit is, the problem i
 
 ## Executive summary
 
-**Canvas Capture Kit** is a **public, open-source orchestration product** that helps anyone move a **live rendered web UI** into **editable Figma layers** — from a local React/Next/Vite app, a staging URL, or any website they have permission to capture.
+**Canvas Capture Kit** is a **proprietary orchestration product** that helps teams move a **live rendered web UI** into **editable Figma layers** — from a local React/Next/Vite app, a staging URL, or any website they have permission to capture.
 
 It does **not** invent DOM → Figma conversion. It wraps and unifies existing conversion paths:
 
@@ -60,8 +60,7 @@ Today the market is fragmented:
 
 - An **orchestration layer**: inject/load capture, choose mode, UI chrome, history, batch, plugins, agent docs  
 - **Framework-agnostic**: anything that renders in a browser (React, Next.js, Vue, Svelte, Angular, Astro, plain HTML, Web Components)  
-- **Public OSS** (MIT) with optional paid add-ons later (not required for MVP)  
-- Clear about attribution: conversion via **Figma Code to Canvas** (or documented alternative engines)
+- **Proprietary product** with clear attribution: conversion via **Figma Code to Canvas** (or documented alternative engines)
 
 ### We are not
 

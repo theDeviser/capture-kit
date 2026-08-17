@@ -134,7 +134,7 @@ Skill instructs: start dev server → open URL with kit or CLI → clipboard or 
 | Performance | Does not block app TTI; load `capture.js` on first open |
 | Security | No telemetry by default; no credentials stored in npm package |
 | Privacy | Extension privacy policy; history local-first; **NEW** journey vault payloads local-first (may contain PII) — [11](11-journey-clipboard-vault.md), [09](09-legal-trust-responsible-use.md) |
-| License | MIT; attribute Figma Code to Canvas |
+| License | Proprietary; attribute Figma Code to Canvas |
 | Compatibility | Modern Chromium; Node ≥ 18 for CLI |
 | Accessibility | Keyboard: open menu, pick mode, Esc cancel; focus trap in picker |
 

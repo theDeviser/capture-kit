@@ -9,7 +9,7 @@ This document owns **legal, trust, and responsible-use** constraints, plus **nam
 ## Depends on
 
 - [00-vision-and-scope.md](00-vision-and-scope.md) — “we are not” a Figma conversion replacement  
-- [07-architecture-and-api-contracts.md](07-architecture-and-api-contracts.md) — MIT / privacy NFR lines  
+- [07-architecture-and-api-contracts.md](07-architecture-and-api-contracts.md) — license / privacy NFR lines  
 
 ---
 
@@ -23,7 +23,7 @@ This document owns **legal, trust, and responsible-use** constraints, plus **nam
 - Trademark: avoid implying official Figma affiliation in name/logo  
 - **NEW — Journey vault:** Stored clipboard payloads may contain page content / PII — local-first, clear/retention controls, no payload telemetry by default; agent read policy **OPEN** — see [11-journey-clipboard-vault.md](11-journey-clipboard-vault.md)  
 
-NFR cross-check ([07](07-architecture-and-api-contracts.md)): License MIT + attribute Figma Code to Canvas; no telemetry by default; no credentials in npm package; extension privacy policy; history local-first; journey vault local-first when [11](11-journey-clipboard-vault.md) ships.
+NFR cross-check ([07](07-architecture-and-api-contracts.md)): Proprietary license + attribute Figma Code to Canvas; no telemetry by default; no credentials in npm package; extension privacy policy; history local-first; journey vault local-first when [11](11-journey-clipboard-vault.md) ships.
 
 Full privacy policy text and Web Store disclosure wording: **OPEN — not yet specified**.
 
@@ -47,7 +47,7 @@ Brand name + domain decision also listed in master §17 #2 — [10-roadmap-and-o
 
 | Phase | Legal/trust relevance | Definition of done |
 |-------|----------------------|--------------------|
-| **Phase 0** | MIT license + Figma attribution on npm/GitHub; responsible-use notice on marketing site; name chosen that avoids taken `figma-capture*` and official-affiliation implication | Publishable under chosen name with attribution and responsible-use copy live |
+| **Phase 0** | Proprietary license + Figma attribution; responsible-use notice on marketing site; name chosen that avoids taken `figma-capture*` and official-affiliation implication | Publishable under chosen name with attribution and responsible-use copy live |
 | **Phase 2** | Extension privacy policy; minimal permissions documented | Web Store listing can ship with privacy policy and documented permission rationale |
 | **Phase 3** | Document CSP-bypass risk for CLI | CLI docs include responsible-use / CSP bypass warning |
 

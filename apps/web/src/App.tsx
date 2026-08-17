@@ -4,7 +4,6 @@ import {
   ClipboardCopy,
   Copy,
   ExternalLink,
-  Github,
   Layers,
   Sparkles,
 } from "lucide-react";
@@ -51,13 +50,6 @@ export function App() {
           <a href="#install">Install</a>
           <a href="#agent">Agent</a>
           <a href="#modes">Modes</a>
-          <a
-            href="https://github.com/theDeviser/capture-kit"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
         </nav>
       </header>
 
@@ -114,9 +106,8 @@ export function App() {
       <section className="section" id="install">
         <h2>Install</h2>
         <p className="sub">
-          Temporary package name <code>{PACKAGE_NAME}</code> — final publish name
-          coming soon. Use as a devDependency; production is a no-op unless{" "}
-          <code>force</code> or <code>CANVAS_CAPTURE=1</code>.
+          Package <code>{PACKAGE_NAME}</code>. Use as a devDependency; production
+          is a no-op unless <code>force</code> or <code>CANVAS_CAPTURE=1</code>.
         </p>
         <div className="tabs" role="tablist" aria-label="Framework">
           {Object.keys(INSTALL).map((name) => (
@@ -166,7 +157,7 @@ export function App() {
 
       <section className="section" id="modes">
         <h2>Clipboard vs Send to Figma file</h2>
-        <p className="sub">Two paths — pick based on seat/MCP quota.</p>
+        <p className="sub">Two paths — pick based on seat and MCP quota.</p>
         <div className="compare">
           <article>
             <h3>
@@ -185,8 +176,8 @@ export function App() {
             </h3>
             <p>
               MCP <code>generate_figma_design</code> + poll. Powerful for agents
-              and CI, but uses seat/rate limits. Ships with the CLI in Phase 3 —
-              not required for this demo.
+              and CI, but uses seat and rate limits. Available for teams with MCP
+              access — not required for this demo.
             </p>
           </article>
         </div>
@@ -204,41 +195,31 @@ export function App() {
           >
             Figma Code to Canvas
           </a>
-          ; Capture Kit is an orchestration layer (MIT) and does not claim
+          ; Capture Kit is a proprietary orchestration product and does not claim
           ownership of Figma’s engine. We never vendor <code>capture.js</code>.
         </p>
       </section>
 
       <section className="section" id="changelog">
         <h2>Changelog</h2>
-        <p className="sub">Phase 0 foundations — local history, Mode A UI, docs site.</p>
+        <p className="sub">Product updates</p>
         <ul className="notice">
           <li>
             <strong>0.1.0</strong> — Core allowlist, picker, history; floating
-            capture UI; marketing demo with <code>force: true</code>.
+            capture UI; live demo with <code>force: true</code>.
           </li>
         </ul>
       </section>
 
       <footer className="footer">
-        <span>
-          <Github size={14} style={{ verticalAlign: "middle" }} />{" "}
-          <a
-            href="https://github.com/theDeviser/capture-kit"
-            target="_blank"
-            rel="noreferrer"
-          >
-            theDeviser/capture-kit
-          </a>
-        </span>
-        <span>MIT License</span>
+        <span>© Capture Kit. All rights reserved.</span>
         <span>
           <a
             href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
             target="_blank"
             rel="noreferrer"
           >
-            Figma docs <ExternalLink size={12} />
+            Figma Code to Canvas <ExternalLink size={12} />
           </a>
         </span>
       </footer>

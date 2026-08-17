@@ -25,7 +25,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "dependencies": {
     "@canvaskit/core": "workspace:*"
   },
@@ -35,9 +35,5 @@
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"
   },
-  "keywords": ["figma", "code-to-canvas", "capture", "design"],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/theDeviser/capture-kit.git"
-  }
+  "keywords": ["figma", "code-to-canvas", "capture", "design"]
 }

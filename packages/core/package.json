@@ -20,7 +20,7 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "jsdom": "^26.0.0",
     "tsup": "^8.3.6",

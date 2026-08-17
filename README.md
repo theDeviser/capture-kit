@@ -1,52 +1,63 @@
-# Canvas Capture Kit
+# Capture Kit
 
-Public orchestration kit to move **live web UI → editable Figma layers** via Figma Code to Canvas. We wrap capture flows (npm, extension, CLI/skills, docs) — we do **not** own DOM→Figma conversion.
+Turn live web UI into **editable Figma layers** — not screenshots.
 
-**Working package name:** `@canvaskit/capture` (proposed — brand OPEN in docs).
+Capture Kit orchestrates [Figma Code to Canvas](https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/) so your team can capture a full screen or a single component from localhost, staging, or any allowlisted app, then paste into Figma as real design layers.
 
-## Current phase
+## Why teams use it
 
-**Phase 0 — Foundations** (**complete**): `@canvaskit/core` + `@canvaskit/capture` + `apps/web`.  
-Temporary package name `@canvaskit/capture` — provide the final npm name when ready to publish (do not publish until then).
+- **Editable frames** from the real product, not flat images  
+- **In-app floating UI** for engineers; works with modern frontend stacks  
+- **Clipboard path (Mode A)** — paste with ⌘V / Ctrl+V; no MCP required for human paste  
+- **Local capture history** — URL, viewport, selector, timestamp for design tickets  
+- **Dev-safe by default** — production no-op unless you explicitly enable capture  
 
-See [`tasks/phases.md`](tasks/phases.md) and [`figma-docs/10-roadmap-and-open-decisions.md`](figma-docs/10-roadmap-and-open-decisions.md).
+## Install
 
-### Commands
+Package name (current): `@canvaskit/capture`
 
 ```bash
-pnpm install
-pnpm test
-pnpm build
-pnpm dev:web
+pnpm add -D @canvaskit/capture
+# or: npm i -D @canvaskit/capture
 ```
 
-## Product docs
-
-| Doc | Topic |
-|-----|--------|
-| [figma-docs/00](figma-docs/00-vision-and-scope.md) | Vision & scope |
-| [figma-docs/01](figma-docs/01-core-capture-engine.md) | Core capture engine |
-| [figma-docs/07](figma-docs/07-architecture-and-api-contracts.md) | Modes A/B/C & contracts |
-| [figma-docs/10](figma-docs/10-roadmap-and-open-decisions.md) | Roadmap |
-| [figma-docs/11](figma-docs/11-journey-clipboard-vault.md) | Journey Clipboard Vault (proposed) |
-
-## Agent operating system
-
-- [`workflow-orchestration.md`](workflow-orchestration.md) — when to use full vs light orchestration
-- [`.cursor/rules/`](.cursor/rules/) — always-on product & phase rules
-- [`tasks/`](tasks/) — todo, lessons, phase board
-
-## Monorepo layout (scaffold only)
-
-```
-packages/core|react|vite-plugin|next|cli|extension/
-apps/web/
-skills/cursor|claude/
-figma-docs/
+```ts
+// Dev entry (Vite / React / Vue / etc.)
+import "@canvaskit/capture/auto";
 ```
 
-Each package/app README states purpose and owning PRD. **No application code yet.**
+Or programmatically:
 
-## Human-in-the-loop
+```ts
+import { initCapture, destroy } from "@canvaskit/capture";
 
-See HITL checklist in the bootstrap plan / `workflow-orchestration.md`. Secrets stay in your environment — never commit `.env*`.
+initCapture({
+  // force: true,        // required on non-allowlisted hosts / demos
+  // allowlist: ["*.acme.test"],
+  position: "bottom-right",
+});
+
+// later
+destroy();
+```
+
+Allowlisted by default: `localhost`, `127.0.0.1`, `*.local`, private LAN. Production builds are inactive unless `force: true` or `CANVAS_CAPTURE=1`.
+
+## Capture → Figma
+
+1. Open your app with the kit mounted  
+2. Use the floating control: **Entire screen** or **Select element**  
+3. Paste into an open Figma file (`⌘V` / `Ctrl+V`)  
+
+Conversion is performed by Figma’s hosted Code to Canvas runtime. Capture Kit loads that script from Figma and never vendors `capture.js`.
+
+## License
+
+Proprietary software. Copyright © Capture Kit. All rights reserved.  
+Unauthorized copying, distribution, or publication of this software is prohibited except as permitted under a written commercial license.
+
+Figma® and Code to Canvas are trademarks of their respective owners. Capture Kit is not affiliated with or endorsed by Figma, Inc.
+
+## Support
+
+For licensing and product access, contact your Capture Kit account owner or the team that provisioned your workspace.
