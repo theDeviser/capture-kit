@@ -5,7 +5,7 @@ Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-jou
 
 | Phase | Name | Status | Notes |
 |-------|------|--------|-------|
-| **−1** | Bootstrap (docs, agent OS, git, folder scaffold) | **in progress** | This session |
+| **−1** | Bootstrap (docs, agent OS, git, folder scaffold) | **complete** | Pushed to `origin/main` |
 | **0** | Foundations (core + npm + marketing site) | not started | Starts only when human says **“start Phase 0”** |
 | **0.5** | Journey Clipboard Vault MVP | proposed | After Phase 0 DoD; see `11` |
 | **1** | Framework DX | not started | |
