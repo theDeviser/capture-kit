@@ -34,3 +34,11 @@
 | MKT-A1 | 3 | Add to Cursor opens cursor.com/link/prompt (not copy-only) | Chrome | 2026-08-17 | pass | window.open intercepted |
 | MKT-A2 | 3 | llms.txt + robots.txt serve; footer soft crawl note | Chrome | 2026-08-17 | pass | advisory policy |
 | MKT-A3 | 3 | Homepage FAB still mounts after Phase 3 | Chrome | 2026-08-17 | pass | data-h2d-ignore count 10 |
+| REG-T1 | 4 | Full `pnpm test` green (core/capture/vite/cli) | unit | 2026-08-17 | pass | Phase 4 gate |
+| REG-B1 | 4 | `pnpm build` + `pnpm publish:dry` | build | 2026-08-17 | pass | Phase 4 gate |
+| REG-C1 | 4 | FAB + agent Cursor deeplink + llms/robots | Chrome | 2026-08-17 | pass | home regression |
+| P4-U1 | 4 | composeJourneyPayload 0/1/N + marker | unit | 2026-08-17 | pass | compose.test.ts |
+| P4-U2 | 4 | Strategy B fetch-inject after A error | unit | 2026-08-17 | pass | loadScript.test.ts |
+| P4-U3 | 4 | Walk state machine | unit | 2026-08-17 | pass | walk.test.ts |
+| P4-U4 | 4 | Storybook decorator mounts kit | unit | 2026-08-17 | pass | storybook |
+| J-compose | 4 | Composed multi-step paste editable in Figma | HITL | 2026-08-17 | **pending** | Human confirm |

@@ -14,6 +14,23 @@ export {
   readClipboardPayload,
   writeClipboardPayload,
 } from "./clipboardPayload.js";
+export {
+  composeAndWriteClipboard,
+  composeJourneyPayload,
+} from "./compose.js";
+export {
+  createWalkState,
+  currentWalkStep,
+  markWalkCaptured,
+  markWalkFailed,
+  walkProgress,
+} from "./walk.js";
+export type {
+  WalkCaptureResult,
+  WalkRoute,
+  WalkState,
+  WalkStepState,
+} from "./walk.js";
 export { emitError, emitHistory, emitSuccess } from "./events.js";
 export {
   appendHistory,
@@ -25,6 +42,7 @@ export {
 } from "./history.js";
 export {
   loadCaptureScript,
+  loadViaFetchInject,
   resetLoadCaptureScriptState,
 } from "./loadScript.js";
 export { startElementPicker } from "./picker.js";

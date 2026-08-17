@@ -19,6 +19,12 @@ import { pollUntilComplete, requestCaptureTarget } from "./mcp.js";
 import { BATCH_STATE_PATH, CREDENTIALS_PATH } from "./paths.js";
 import { captureWithPlaywright } from "./playwrightCapture.js";
 import { installSkills, type SkillTarget } from "./skill.js";
+import {
+  createWalkState,
+  markWalkCaptured,
+  markWalkFailed,
+  walkProgress,
+} from "@canvaskit/core";
 
 export function createProgram(): Command {
   const program = new Command();
@@ -306,6 +312,96 @@ export function createProgram(): Command {
         const done = state.entries.filter((e) => e.status === "completed")
           .length;
         console.log(`[canvaskit] Done ${done}/${state.entries.length}`);
+      },
+    );
+
+  program
+    .command("walk")
+    .description(
+      "Guided auto-walk: Mode A capture each route into the page journey vault",
+    )
+    .option("--manifest <path>", "routes.json manifest")
+    .option("--base-url <url>", "Base URL for --routes")
+    .option("--routes <list>", "Comma-separated paths")
+    .option("--delay <ms>", "Delay before each capture", "1500")
+    .option("--headed", "Show browser", false)
+    .action(
+      async (opts: {
+        manifest?: string;
+        baseUrl?: string;
+        routes?: string;
+        delay?: string;
+        headed?: boolean;
+      }) => {
+        let urls: { url: string; label?: string }[] = [];
+        if (opts.manifest) {
+          const man = parseManifest(
+            readFileSync(resolve(opts.manifest), "utf8"),
+          );
+          urls = man.routes.map((r, i) => ({
+            url: r.url,
+            label: `Screen ${i + 1}`,
+          }));
+        } else if (opts.routes && opts.baseUrl) {
+          const base = opts.baseUrl.replace(/\/$/, "");
+          urls = opts.routes.split(",").map((p, i) => {
+            const trimmed = p.trim();
+            const url = trimmed.startsWith("http")
+              ? trimmed
+              : `${base}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+            return { url, label: `Screen ${i + 1}` };
+          });
+        } else {
+          console.error("Provide --manifest or --base-url with --routes");
+          process.exitCode = 1;
+          return;
+        }
+
+        let walk = createWalkState(urls);
+        console.log(
+          `[canvaskit] Walk ${walk.walkId} — ${walk.routes.length} routes → journey vault on each page`,
+        );
+
+        for (let i = 0; i < walk.routes.length; i++) {
+          const step = walk.routes[i]!;
+          console.log(
+            `[walk ${i + 1}/${walk.routes.length}] ${step.label} ${step.url}`,
+          );
+          try {
+            const result = await captureWithPlaywright({
+              url: step.url,
+              captureId: `walk-${step.id}`,
+              selector: "body",
+              delayMs: Number(opts.delay) || 1500,
+              headed: Boolean(opts.headed),
+              journeyLabel: step.label,
+            });
+            walk = markWalkCaptured(walk);
+            appendCliHistory({
+              selector: "body",
+              mode: "clipboard",
+              pageUrl: step.url,
+              pageTitle: step.label,
+              note: "cli-walk",
+            });
+            console.log(
+              `[ok] Captured step ${i + 1}/${walk.routes.length}` +
+                (result.vaultStepCount != null
+                  ? ` (vault steps=${result.vaultStepCount})`
+                  : result.htmlB64
+                    ? " (clipboard HTML intercepted)"
+                    : " (no HTML intercepted — check Figma toolbar)"),
+            );
+          } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            walk = markWalkFailed(walk, msg);
+            console.error(`[fail] ${step.url}: ${msg}`);
+          }
+        }
+        const prog = walkProgress(walk);
+        console.log(
+          `[canvaskit] Walk done ${prog.done}/${prog.total}. Open Journey on the last origin to Compose / Paste next.`,
+        );
       },
     );
 

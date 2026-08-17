@@ -82,7 +82,14 @@ describe("cli help", () => {
     const program = createProgram();
     const names = program.commands.map((c) => c.name());
     expect(names).toEqual(
-      expect.arrayContaining(["auth", "skill", "open", "file", "batch"]),
+      expect.arrayContaining([
+        "auth",
+        "skill",
+        "open",
+        "file",
+        "batch",
+        "walk",
+      ]),
     );
   });
 });

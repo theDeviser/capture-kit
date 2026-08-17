@@ -1,14 +1,16 @@
-# Current todo — feature/phase-3-cli
+# Current todo — feature/phase-4-fidelity
 
 ## Checklist
 
-- [x] Publish-ready @canvaskit/* (no rename, no live publish)
-- [x] @canvaskit/cli open/file/batch/skill/auth + tests
-- [x] Agent deeplinks (Cursor prompt + Claude CLI) + npx skill install
-- [x] llms.txt/md + robots.txt/md
-- [x] Verify + merge main
+- [x] tasks/inventory.md + decisions freeze
+- [x] Regression REG-*
+- [x] Compose-one-clipboard
+- [x] Storybook addon
+- [x] Strategy B fallback
+- [x] Guided auto-walk
+- [x] Deferred docs + verify + merge
 
 ## Review
 
-- Phase 3 CLI + agents + crawl policy merged.
-- Live npm publish + Figma OAuth app registration remain HITL / deferred.
+- Phase 4 fidelity shipped; DnD/cloud/AI remain known-deferred in inventory.
+- HITL: J8 + J-compose Figma editability.

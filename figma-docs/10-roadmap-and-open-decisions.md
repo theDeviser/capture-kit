@@ -138,6 +138,19 @@ See [00-vision-and-scope.md](00-vision-and-scope.md).
 
 ---
 
+## Decisions freeze
+
+Living list of **locked product decisions**, **shipped features**, and **pending / deferred work** lives in [`tasks/inventory.md`](../tasks/inventory.md). Update that file after every implementation slice. This doc keeps the roadmap OPEN index below; do not fork a second full checklist here.
+
+Closed by shipping (also recorded in inventory):
+
+- §17 #4 hotkey → `Alt+Shift+C`
+- §17 #5 → both Vite plugin and Next helpers shipped
+- §17 #3 working default → `@canvaskit/*` monorepo + `@canvaskit/cli`; live publish deferred
+- §17 #1 working default → Strategy A primary; B = Phase 4 fallback only
+
+---
+
 ## Open decisions (index)
 
 From master §17:

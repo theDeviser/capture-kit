@@ -31,6 +31,8 @@ export type CaptureErrorCode =
   | "not-allowlisted"
   | "prod-noop"
   | "script-load-failed"
+  | "strategy-a-blocked"
+  | "strategy-b-exhausted"
   | "clipboard-denied"
   | "capture-failed"
   | "picker-cancelled"

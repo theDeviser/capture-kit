@@ -121,6 +121,8 @@ Agent-assisted install prompt is owned by [05-marketing-docs-site.md](05-marketi
 | **Phase 1 — Framework DX** | Vite plugin; Next helper; React helper; docs for 5 stacks; configurable hotkeys / theme / position | Vite and Next helpers ship; React helper available; hotkey configurable and does not default to stealing Ctrl/Cmd+C; SPA rebind on `pushState` / App Router |
 | **Phase 4** | Storybook addon | Storybook can attach kit via addon/decorators with element picker |
 
+**Shipped (2026-08):** `@canvaskit/storybook` — `withCanvasCapture` / `@canvaskit/storybook/preview` decorators (`force` default). See [`tasks/inventory.md`](../tasks/inventory.md).
+
 ---
 
 ## Open questions

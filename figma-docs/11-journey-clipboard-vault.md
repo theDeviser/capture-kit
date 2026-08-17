@@ -114,13 +114,13 @@ Mode B (MCP file capture) can land frames in a Figma file automatically but hits
 
 ### P2+ — Stretch (explicit non-MVP)
 
-- [ ] Compose N payloads into **one** clipboard document  
-- [ ] Figma plugin + custom format for **true canvas DnD**  
-- [ ] Cloud sync / team vault  
+- [x] Compose N payloads into **one** clipboard document (experimental; HITL J-compose)  
+- [ ] Figma plugin + custom format for **true canvas DnD** — deferred (paste-centric product rule)  
+- [ ] Cloud sync / team vault — deferred (local-first)  
 - [ ] Unattended paste-all via OS Accessibility (fragile)  
 - [ ] Parallel **thumbnail / screenshot** pipeline for review UI (blob ≠ preview)  
 - [ ] Kit-owned agent / MCP-style tools: `journey.capture`, `journey.list`, `journey.place_all` (drive **our** vault — **not** Figma MCP blob import)  
-- [ ] Guided multi-step auto-walk (Phase 4 “flow capture” stretch in [01](01-core-capture-engine.md))  
+- [x] Guided multi-step auto-walk (`canvaskit walk`) — Phase 4  
 
 ---
 

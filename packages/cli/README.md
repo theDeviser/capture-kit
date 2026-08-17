@@ -30,8 +30,9 @@ pnpm is the monorepo installer; packages publish to the **npm registry** — end
 | `canvaskit batch --file <key> --manifest routes.json` | Batch with resume (`~/.canvaskit/batch-state.json`) |
 | `canvaskit batch --file <key> --sitemap <url>` | Sitemap ingestion |
 | `canvaskit batch --file <key> --base-url <url> --routes /,/a` | Inline routes |
+| `canvaskit walk --base-url <url> --routes /,/a` | Guided Mode A walk → page journey vault |
 
-Never vendors Figma `capture.js` — always loads from Figma CDN.
+Never vendors Figma `capture.js` — always loads from Figma CDN. Strategy A = script tag; Strategy B (core) = fetch+inline if script tag fails.
 
 ## Auth notes
 

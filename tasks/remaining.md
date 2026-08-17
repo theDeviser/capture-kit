@@ -1,6 +1,7 @@
 # Remaining work
 
-Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`](../figma-docs/).
+Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`](../figma-docs/).  
+**Full shipped + pending map:** [`inventory.md`](inventory.md) (edit after every implementation).
 
 ## Phase 0.5 — Journey Clipboard Vault
 
@@ -43,9 +44,13 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 
 ## Phase 4 — Fidelity & power
 
-- [ ] Compose N payloads into one clipboard
-- [ ] Guided auto-walk (stretch)
-- [ ] Figma plugin DnD (stretch)
+- [x] Compose N payloads into one clipboard (experimental UI + core)
+- [x] Storybook addon (`@canvaskit/storybook`)
+- [x] Strategy B fallback (CDN fetch+inline when script tag blocked)
+- [x] Guided auto-walk (`canvaskit walk` → journey vault)
+- [x] Living inventory [`inventory.md`](inventory.md)
+- [ ] Figma plugin OS canvas DnD — deferred (paste-centric)
+- [ ] Cloud / team vault — deferred (local-first)
 
 ## Deferred / explicit non-goals (near-term)
 

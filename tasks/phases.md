@@ -1,7 +1,8 @@
 # Phase status board
 
 Canonical phase bullets: [`figma-docs/10-roadmap-and-open-decisions.md`](../figma-docs/10-roadmap-and-open-decisions.md).  
-Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-journey-clipboard-vault.md).
+Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-journey-clipboard-vault.md).  
+**Living shipped/pending inventory:** [`inventory.md`](inventory.md) — update after every slice.
 
 | Phase | Name | Status | Notes |
 |-------|------|--------|-------|
@@ -11,7 +12,7 @@ Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-jou
 | **1** | Framework DX | **complete** | vite-plugin, next, react; Alt+Shift+C; 5 stacks |
 | **2** | Anywhere capture (extension) | **complete** | Picker + history + Add to Chrome CTA |
 | **3** | Agents & batch (CLI + skills) | **complete** | CLI + deeplinks + publish-ready; OAuth app HITL |
-| **4** | Fidelity & power | not started | Guided auto-walk / plugin DnD = stretch |
+| **4** | Fidelity & power | **complete** | Compose + Storybook + B fallback + walk; DnD/cloud deferred |
 
 ## Orchestration intensity
 

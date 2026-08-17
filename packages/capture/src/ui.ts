@@ -18,6 +18,7 @@ import {
   setStepSelected,
   startElementPicker,
   writeClipboardPayload,
+  composeAndWriteClipboard,
   type HistoryRecord,
   type Journey,
 } from "@canvaskit/core";
@@ -210,7 +211,7 @@ export function mountCaptureUi(
     const notice = document.createElement("p");
     notice.style.cssText = "margin:0;font-size:11px;color:#5c6170";
     notice.textContent =
-      "Vault may include page content (PII). Stored locally. The OS clipboard holds one Figma payload at a time — use Paste next, switch to Figma, ⌘V / Ctrl+V, then repeat.";
+      "Vault may include page content (PII). Stored locally. Prefer Paste next (one OS clipboard slot). Compose & copy once is experimental — if Figma shows one frame, use Paste next.";
 
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
@@ -230,6 +231,29 @@ export function mountCaptureUi(
           renderJourney();
         } catch (e) {
           setStatus(e instanceof Error ? e.message : "Paste next failed", "err");
+        }
+      }),
+      textBtn("Compose & copy once", async () => {
+        const j = getActiveJourney();
+        if (!j) return;
+        const steps = selectedSteps(j);
+        if (!steps.length) {
+          setStatus("No selected steps", "err");
+          return;
+        }
+        try {
+          const { count } = await composeAndWriteClipboard(steps);
+          setStatus(
+            `Composed ${count} step(s) — paste once in Figma (⌘V). If only one frame appears, use Paste next instead.`,
+            "ok",
+          );
+        } catch (e) {
+          setStatus(
+            e instanceof Error
+              ? `${e.message} — falling back: use Paste next`
+              : "Compose failed",
+            "err",
+          );
         }
       }),
       textBtn("Paste all (guided)", async () => {
