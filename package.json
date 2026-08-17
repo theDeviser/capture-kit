@@ -1,0 +1,17 @@
+{
+  "name": "capture-kit",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm --filter @canvaskit/core build && pnpm --filter @canvaskit/capture build && pnpm --filter @canvaskit/web build",
+    "test": "pnpm --filter @canvaskit/core test && pnpm --filter @canvaskit/capture test",
+    "dev:web": "pnpm --filter @canvaskit/web dev",
+    "typecheck": "pnpm --filter @canvaskit/core typecheck && pnpm --filter @canvaskit/capture typecheck && pnpm --filter @canvaskit/web typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "jsdom": "^26.0.0",
+    "tsup": "^8.3.6"
+  }
+}

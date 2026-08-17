@@ -3,5 +3,6 @@
 Live demo, agent prompt, framework install tabs, responsible-use notice.
 
 - **Owning PRD:** [figma-docs/05-marketing-docs-site.md](../../figma-docs/05-marketing-docs-site.md)
-- **Status:** not started — **Phase 0** (alongside npm)
-- **UX:** Lucide icons + tokenized theme when implementation starts (see `.cursor/rules/phase-development.mdc`)
+- **Status:** Phase 0 — implemented
+- **UX:** Fraunces + Source Sans 3, Lucide icons, CSS variables
+- **Dev:** `pnpm --filter @canvaskit/web dev` (port 5173)

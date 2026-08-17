@@ -1,0 +1,43 @@
+{
+  "name": "@canvaskit/capture",
+  "version": "0.1.0",
+  "description": "Canvas Capture Kit — floating UI to capture live web UI into editable Figma layers",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js",
+      "require": "./dist/auto.cjs"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": ["./dist/auto.js", "./dist/auto.cjs"],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@canvaskit/core": "workspace:*"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "keywords": ["figma", "code-to-canvas", "capture", "design"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theDeviser/capture-kit.git"
+  }
+}

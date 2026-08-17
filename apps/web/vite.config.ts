@@ -1,0 +1,23 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  resolve: {
+    alias: {
+      "@canvaskit/capture": path.resolve(root, "../../packages/capture/src/index.ts"),
+      "@canvaskit/core": path.resolve(root, "../../packages/core/src/index.ts"),
+    },
+  },
+  optimizeDeps: {
+    exclude: ["@canvaskit/capture", "@canvaskit/core"],
+  },
+});

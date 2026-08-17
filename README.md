@@ -6,10 +6,19 @@ Public orchestration kit to move **live web UI → editable Figma layers** via F
 
 ## Current phase
 
-**Phase −1 — Bootstrap** (docs + agent OS + git + folder scaffold).  
-Product feature code starts only when you say **“start Phase 0”**.
+**Phase 0 — Foundations** (**complete**): `@canvaskit/core` + `@canvaskit/capture` + `apps/web`.  
+Temporary package name `@canvaskit/capture` — provide the final npm name when ready to publish (do not publish until then).
 
 See [`tasks/phases.md`](tasks/phases.md) and [`figma-docs/10-roadmap-and-open-decisions.md`](figma-docs/10-roadmap-and-open-decisions.md).
+
+### Commands
+
+```bash
+pnpm install
+pnpm test
+pnpm build
+pnpm dev:web
+```
 
 ## Product docs
 
