@@ -1,10 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Aperture,
+  AppWindow,
+  ChevronDown,
+  Chrome,
   ClipboardCopy,
   Copy,
   ExternalLink,
   Layers,
+  Package,
+  Terminal,
 } from "lucide-react";
 import { PACKAGE_NAME } from "@canvaskit/capture";
 import { AGENT_PROMPT, AgentInstallButtons } from "./AgentInstallButtons";
@@ -65,28 +71,123 @@ import '@canvaskit/capture/auto'`,
 </script>`,
 };
 
-function useReveal<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) el.dataset.reveal = "in";
-      },
-      { threshold: 0.12 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return ref;
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Is this a screenshot tool?",
+    a: "No. Capture Kit orchestrates Figma Code to Canvas so you get editable layers — not a flat image. Conversion stays with Figma’s engine.",
+  },
+  {
+    q: "Why Paste next instead of one paste for the whole journey?",
+    a: "The OS clipboard holds one payload at a time. Paste next writes the next journey step, you ⌘V in Figma, then repeat. Compose & copy once is an experimental single-payload option.",
+  },
+  {
+    q: "Do you vendor capture.js?",
+    a: "Never. We always load https://mcp.figma.com/mcp/html-to-design/capture.js from Figma’s CDN.",
+  },
+  {
+    q: "Can I capture any site?",
+    a: "Only pages you own or have permission to capture. The kit defaults to allowlisted localhost / development hosts.",
+  },
+  {
+    q: "Where does journey data live?",
+    a: "Local-first (browser storage / extension storage / Mac companion file). No payload telemetry by default.",
+  },
+];
+
+const ease = [0.25, 1, 0.5, 1] as const;
+
+function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease, delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function SiteNav() {
+  return (
+    <header className="nav-shell">
+      <div className="nav">
+        <Link className="brand" href="/">
+          <Aperture size={22} strokeWidth={2.25} />
+          Capture Kit
+        </Link>
+        <nav className="nav-links" aria-label="Primary">
+          <a href="#proof">Proof</a>
+          <a href="#how">How</a>
+          <a href="#surfaces">Surfaces</a>
+          <a href="#install">Install</a>
+          <Link href="/playground">Playground</Link>
+          <Link href="/privacy">Privacy</Link>
+        </nav>
+        <a className="btn btn-primary btn-nav" href="#cta">
+          Start capturing
+        </a>
+      </div>
+    </header>
+  );
+}
+
+function SurfacesStrip({ id }: { id?: string }) {
+  return (
+    <section className="section surfaces" id={id}>
+      <Reveal>
+        <p className="eyebrow">Product surfaces</p>
+        <h2>Capture where you already work</h2>
+        <p className="sub">
+          Same paste-centric journey — npm kit, Chrome, CLI agents, and a Mac
+          companion coach.
+        </p>
+        <ul className="surface-grid">
+          <li>
+            <Package size={22} strokeWidth={1.75} />
+            <strong>Web kit</strong>
+            <span>npm · Vite · Next · React</span>
+          </li>
+          <li>
+            <Chrome size={22} strokeWidth={1.75} />
+            <strong>Chrome</strong>
+            <span>Any localhost tab</span>
+          </li>
+          <li>
+            <Terminal size={22} strokeWidth={1.75} />
+            <strong>CLI + agents</strong>
+            <span>Cursor · Claude · batch</span>
+          </li>
+          <li>
+            <AppWindow size={22} strokeWidth={1.75} />
+            <strong>Mac companion</strong>
+            <span>Journey coach scaffold</span>
+          </li>
+        </ul>
+      </Reveal>
+    </section>
+  );
 }
 
 export function App() {
   const [tab, setTab] = useState("Vite React");
   const [copied, setCopied] = useState<"prompt" | "install" | null>(null);
-  const featuresRef = useReveal<HTMLElement>();
-  const howRef = useReveal<HTMLElement>();
+  const [openFaq, setOpenFaq] = useState(0);
+  const reduce = useReducedMotion();
 
   const copy = async (text: string, which: "prompt" | "install") => {
     await navigator.clipboard.writeText(text);
@@ -94,43 +195,61 @@ export function App() {
     window.setTimeout(() => setCopied(null), 1600);
   };
 
+  const heroMotion = reduce
+    ? {}
+    : {
+        initial: { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+      };
+
   return (
     <div className="page">
-      <header className="nav">
-        <Link className="brand" href="/">
-          <Aperture size={22} strokeWidth={2.25} />
-          Capture Kit
-        </Link>
-        <nav className="nav-links" aria-label="Primary">
-          <a href="#demo">Demo</a>
-          <a href="#install">Install</a>
-          <a href="#agent">Agent</a>
-          <a href="#modes">Modes</a>
-          <Link href="/playground">Playground</Link>
-        </nav>
-      </header>
+      <div className="canvas-grid" aria-hidden="true" />
+      <SiteNav />
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
+        <motion.div
+          className="hero-copy"
+          {...heroMotion}
+          transition={{ duration: 0.6, ease }}
+        >
           <p className="hero-brand">Capture Kit</p>
-          <h1 id="hero-title">Live UI into editable Figma layers</h1>
-          <p className="lede">
-            Orchestrate Figma Code to Canvas from your app — capture a screen or
-            component, curate a journey, then paste editable frames. No
-            screenshots. Conversion stays with Figma.
-          </p>
-          <div className="cta-row">
+          <motion.h1
+            id="hero-title"
+            {...heroMotion}
+            transition={{ duration: 0.65, ease, delay: 0.08 }}
+          >
+            Live UI into editable Figma layers
+          </motion.h1>
+          <motion.p
+            className="lede"
+            {...heroMotion}
+            transition={{ duration: 0.65, ease, delay: 0.14 }}
+          >
+            Capture a screen or component, curate a journey, paste editable
+            frames. No screenshots — conversion stays with Figma.
+          </motion.p>
+          <motion.div
+            className="cta-row"
+            {...heroMotion}
+            transition={{ duration: 0.65, ease, delay: 0.2 }}
+          >
             <a className="btn btn-primary" href="#demo">
               Try the live demo
             </a>
             <Link className="btn btn-ghost" href="/playground">
-              Multi-page playground
+              Playground
             </Link>
             <a className="btn btn-ghost" href="#chrome">
               Add to Chrome
             </a>
-          </div>
-          <AgentInstallButtons compact />
+          </motion.div>
+          <motion.div
+            {...heroMotion}
+            transition={{ duration: 0.65, ease, delay: 0.26 }}
+          >
+            <AgentInstallButtons compact />
+          </motion.div>
           <p className="hero-note">
             Orchestrates{" "}
             <a
@@ -142,300 +261,368 @@ export function App() {
             </a>
             . We never vendor <code>capture.js</code>.
           </p>
-        </div>
-        <HeroJourneyMock />
+        </motion.div>
+        <motion.div
+          className="hero-visual"
+          {...(reduce
+            ? {}
+            : {
+                initial: { opacity: 0, y: 36 },
+                animate: { opacity: 1, y: 0 },
+                transition: { duration: 0.75, ease, delay: 0.18 },
+              })}
+        >
+          <HeroJourneyMock />
+        </motion.div>
       </section>
 
-      <section
-        className="section section-reveal"
-        id="features"
-        ref={featuresRef}
-      >
-        <h2>Built for design–eng handoff</h2>
-        <p className="sub">
-          Clipboard-first capture with journey memory — honest about how paste
-          works.
-        </p>
-        <div className="feature-grid">
-          <article>
-            <h3>Mode A clipboard</h3>
-            <p>
-              Capture copies Figma’s original paste payload. Switch to any file
-              and ⌘V / Ctrl+V for editable layers.
-            </p>
-          </article>
-          <article>
-            <h3>Journey vault</h3>
-            <p>
-              Store many steps locally. Paste next writes one step to the
-              clipboard — then paste in Figma and repeat. One OS clipboard slot
-              at a time.
-            </p>
-          </article>
-          <article>
-            <h3>Agent install</h3>
-            <p>
-              Add to Cursor or Claude Code with hosted skills. Dev-only by
-              default on allowlisted hosts.
-            </p>
-          </article>
-        </div>
+      <section className="section proof" id="proof">
+        <Reveal>
+          <p className="eyebrow">Before → after</p>
+          <h2>Not a screenshot. Editable layers.</h2>
+          <p className="sub">
+            Flat captures die in Figma. Capture Kit writes Figma’s paste payload
+            so you land real frames, text, and auto-layout — then iterate.
+          </p>
+          <div className="proof-split">
+            <figure className="proof-panel proof-before">
+              <figcaption>Before</figcaption>
+              <div className="proof-fake-shot" aria-hidden="true">
+                <span className="proof-badge">PNG / flatten</span>
+                <div className="proof-blocks">
+                  <div />
+                  <div />
+                  <div />
+                </div>
+              </div>
+              <p>Locked pixels. No type. No components.</p>
+            </figure>
+            <figure className="proof-panel proof-after">
+              <figcaption>After</figcaption>
+              <div className="proof-layers" aria-hidden="true">
+                <span className="proof-badge proof-badge-ok">Editable</span>
+                <ul>
+                  <li>Frame · Checkout</li>
+                  <li>Text · Headline</li>
+                  <li>Auto layout · Row</li>
+                  <li>Instance · Button</li>
+                </ul>
+              </div>
+              <p>Paste into any file — Mode A clipboard path.</p>
+            </figure>
+          </div>
+        </Reveal>
       </section>
 
-      <section className="section section-reveal" id="how" ref={howRef}>
-        <h2>Three steps to first paste</h2>
-        <ol className="how-steps">
-          <li>
-            <strong>Install</strong>
-            <span>Add the kit as a devDependency and mount in development.</span>
-          </li>
-          <li>
-            <strong>Capture</strong>
-            <span>Entire screen or select element — Add to journey or Copy once.</span>
-          </li>
-          <li>
-            <strong>Place</strong>
-            <span>Paste next → focus Figma → ⌘V. Repeat for each journey step.</span>
-          </li>
-        </ol>
+      <section className="section" id="how">
+        <Reveal>
+          <p className="eyebrow">How it works</p>
+          <h2>Three steps to first paste</h2>
+          <ol className="how-steps">
+            <li>
+              <strong>Install</strong>
+              <span>DevDependency + mount in development.</span>
+            </li>
+            <li>
+              <strong>Capture</strong>
+              <span>Entire screen or element — journey or copy once.</span>
+            </li>
+            <li>
+              <strong>Place</strong>
+              <span>Paste next → focus Figma → ⌘V. Repeat.</span>
+            </li>
+          </ol>
+        </Reveal>
+      </section>
+
+      <SurfacesStrip id="surfaces" />
+
+      <section className="section" id="journey">
+        <Reveal>
+          <p className="eyebrow">Journey vault</p>
+          <h2>Multi-step memory, one clipboard at a time</h2>
+          <p className="sub">
+            Store many Mode A payloads locally. Review, rename, reorder. Paste
+            next restores one step — honest about OS clipboard limits. Hosted in
+            the npm/extension panel today; Mac companion coaches the same flow.
+          </p>
+          <div className="journey-band">
+            <div>
+              <Layers size={20} />
+              <strong>Add to journey</strong>
+              <span>Append capture without overwriting history</span>
+            </div>
+            <div>
+              <ClipboardCopy size={20} />
+              <strong>Paste next</strong>
+              <span>Write clipboard → Figma ⌘V → next</span>
+            </div>
+            <div>
+              <AppWindow size={20} />
+              <strong>Compose (experimental)</strong>
+              <span>Optional one-shot multi-payload copy</span>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <section className="section" id="demo">
-        <h2>Live demo</h2>
-        <p className="sub">
-          Capture is force-enabled here. Choose <strong>Add to journey</strong>{" "}
-          or <strong>Copy once</strong>, then entire screen or select element.
-          Open <strong>Journey</strong> → Paste next → Figma ⌘V → repeat. For a
-          second full screen, open the{" "}
-          <Link href="/playground">playground</Link>.
-        </p>
-        <div className="demo-frame" data-demo-surface="true">
-          <h3>Sample product surface</h3>
-          <p>
-            Pretend this is your localhost app. Capture it into Figma as editable
-            layers — not a flat image.
+        <Reveal>
+          <h2>Live demo</h2>
+          <p className="sub">
+            Capture is force-enabled here. Choose <strong>Add to journey</strong>{" "}
+            or <strong>Copy once</strong>. Open <strong>Journey</strong> → Paste
+            next → Figma ⌘V. Second screen:{" "}
+            <Link href="/playground">playground</Link>.
           </p>
-          <div className="demo-card">
-            <div className="tile">
-              <strong>128</strong>
-              Active trials
-            </div>
-            <div className="tile">
-              <strong>4.2%</strong>
-              Conversion
-            </div>
-            <div className="tile">
-              <strong>19m</strong>
-              Median session
+          <div className="demo-frame" data-demo-surface="true">
+            <h3>Sample product surface</h3>
+            <p>
+              Pretend this is your localhost app. Capture it into Figma as
+              editable layers — not a flat image.
+            </p>
+            <div className="demo-card">
+              <div className="tile">
+                <strong>128</strong>
+                Active trials
+              </div>
+              <div className="tile">
+                <strong>4.2%</strong>
+                Conversion
+              </div>
+              <div className="tile">
+                <strong>19m</strong>
+                Median session
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="section" id="install">
-        <h2>Install</h2>
-        <p className="sub">
-          Package <code>{PACKAGE_NAME}</code>. Use as a devDependency; production
-          is a no-op unless <code>force</code> or <code>CANVAS_CAPTURE=1</code>.
-          Default hotkey: <code>Alt+Shift+C</code>.
-        </p>
-        <div className="tabs" role="tablist" aria-label="Framework">
-          {INSTALL_TABS.map(({ name, icon: Icon }) => (
+        <Reveal>
+          <h2>Install</h2>
+          <p className="sub">
+            Package <code>{PACKAGE_NAME}</code>. DevDependency; production no-op
+            unless <code>force</code> or <code>CANVAS_CAPTURE=1</code>. Hotkey:{" "}
+            <code>Alt+Shift+C</code>.
+          </p>
+          <div className="tabs" role="tablist" aria-label="Framework">
+            {INSTALL_TABS.map(({ name, icon: Icon }) => (
+              <button
+                key={name}
+                type="button"
+                className="tab"
+                role="tab"
+                aria-selected={tab === name}
+                onClick={() => setTab(name)}
+              >
+                {Icon ? <Icon size={14} className="tab-icon" /> : null}
+                {name}
+              </button>
+            ))}
+          </div>
+          <div className="code-panel">
             <button
-              key={name}
               type="button"
-              className="tab"
-              role="tab"
-              aria-selected={tab === name}
-              onClick={() => setTab(name)}
+              className="copy-btn"
+              onClick={() => void copy(INSTALL[tab]!, "install")}
             >
-              {Icon ? <Icon size={14} className="tab-icon" /> : null}
-              {name}
+              <Copy size={14} /> {copied === "install" ? "Copied" : "Copy"}
             </button>
-          ))}
-        </div>
-        <div className="code-panel">
-          <button
-            type="button"
-            className="copy-btn"
-            onClick={() => void copy(INSTALL[tab]!, "install")}
-          >
-            <Copy size={14} /> {copied === "install" ? "Copied" : "Copy"}
-          </button>
-          <pre className="pre">{INSTALL[tab]}</pre>
-        </div>
+            <pre className="pre">{INSTALL[tab]}</pre>
+          </div>
+        </Reveal>
       </section>
 
       <section className="section" id="agent">
-        <h2>Add to your coding agent</h2>
-        <p className="sub">
-          One-click paths for Cursor and Claude Code, plus a copyable prompt.
-        </p>
-        <AgentInstallButtons />
-        <div className="code-panel" style={{ marginTop: "1rem" }}>
-          <button
-            type="button"
-            className="copy-btn"
-            onClick={() => void copy(AGENT_PROMPT, "prompt")}
-          >
-            <ClipboardCopy size={14} />{" "}
-            {copied === "prompt" ? "Copied" : "Copy prompt"}
-          </button>
-          <pre className="pre">{AGENT_PROMPT}</pre>
-        </div>
+        <Reveal>
+          <h2>Add to your coding agent</h2>
+          <p className="sub">
+            One-click paths for Cursor and Claude Code, plus a copyable prompt.
+          </p>
+          <AgentInstallButtons />
+          <div className="code-panel" style={{ marginTop: "1rem" }}>
+            <button
+              type="button"
+              className="copy-btn"
+              onClick={() => void copy(AGENT_PROMPT, "prompt")}
+            >
+              <ClipboardCopy size={14} />{" "}
+              {copied === "prompt" ? "Copied" : "Copy prompt"}
+            </button>
+            <pre className="pre">{AGENT_PROMPT}</pre>
+          </div>
+        </Reveal>
       </section>
 
       <section className="section" id="modes">
-        <h2>Clipboard vs Send to Figma file</h2>
-        <p className="sub">Two paths — pick based on seat and MCP quota.</p>
-        <div className="mode-grid">
-          <article className="mode-card">
-            <Layers size={22} />
-            <h3>Mode A — Clipboard</h3>
-            <p>
-              Default for humans. Capture copies a Figma paste payload; you paste
-              into any file. Journey vault extends this with multi-step memory.
-            </p>
-          </article>
-          <article className="mode-card">
-            <ExternalLink size={22} />
-            <h3>Mode B — Send to file</h3>
-            <p>
-              MCP <code>generate_figma_design</code> + poll. Powerful for agents
-              and CI, but uses seat and rate limits — not required for this demo.
-            </p>
-          </article>
-        </div>
+        <Reveal>
+          <h2>Clipboard vs Send to Figma file</h2>
+          <p className="sub">Two paths — pick based on seat and MCP quota.</p>
+          <div className="mode-grid">
+            <article className="mode-card">
+              <Layers size={22} />
+              <h3>Mode A — Clipboard</h3>
+              <p>
+                Default for humans. Capture copies a Figma paste payload; paste
+                into any file. Journey vault extends this with multi-step memory.
+              </p>
+            </article>
+            <article className="mode-card">
+              <ExternalLink size={22} />
+              <h3>Mode B — Send to file</h3>
+              <p>
+                MCP <code>generate_figma_design</code> + poll. Powerful for
+                agents and CI — uses seat and rate limits.
+              </p>
+            </article>
+          </div>
+        </Reveal>
       </section>
 
       <section className="section" id="integrations">
-        <h2>Works with your stack</h2>
-        <p className="sub">Agents, frameworks, and design tools you already use.</p>
-        <ul className="integ-row">
-          <li>
-            <CursorIcon size={18} /> Cursor
-          </li>
-          <li>
-            <ClaudeIcon size={18} /> Claude Code
-          </li>
-          <li>
-            <FigmaIcon size={18} /> Figma
-          </li>
-          <li>
-            <NextjsIcon size={18} /> Next.js
-          </li>
-          <li>
-            <ViteIcon size={18} /> Vite
-          </li>
-          <li>
-            <ReactIcon size={18} /> React
-          </li>
-          <li>
-            <VueIcon size={18} /> Vue
-          </li>
-          <li>
-            <RemixIcon size={18} /> Remix
-          </li>
-        </ul>
+        <Reveal>
+          <h2>Works with your stack</h2>
+          <ul className="integ-row">
+            <li>
+              <CursorIcon size={18} /> Cursor
+            </li>
+            <li>
+              <ClaudeIcon size={18} /> Claude Code
+            </li>
+            <li>
+              <FigmaIcon size={18} /> Figma
+            </li>
+            <li>
+              <NextjsIcon size={18} /> Next.js
+            </li>
+            <li>
+              <ViteIcon size={18} /> Vite
+            </li>
+            <li>
+              <ReactIcon size={18} /> React
+            </li>
+            <li>
+              <VueIcon size={18} /> Vue
+            </li>
+            <li>
+              <RemixIcon size={18} /> Remix
+            </li>
+          </ul>
+        </Reveal>
       </section>
 
       <section className="section" id="chrome">
-        <h2>Add to Chrome</h2>
-        <p className="sub">
-          Capture any localhost tab into Figma — load the unpacked extension while
-          we prepare the Web Store listing.
-        </p>
-        <div className="cta-row">
-          <a className="btn btn-primary" href="#chrome-install">
-            Load unpacked guide
-          </a>
-          <a
-            className="btn btn-ghost"
-            href="https://github.com/theDeviser/capture-kit/tree/main/packages/extension"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Extension package
-          </a>
-        </div>
-        <ol className="chrome-steps" id="chrome-install">
-          <li>
-            Build: <code>pnpm --filter @canvaskit/extension build</code>
-          </li>
-          <li>
-            Open <code>chrome://extensions</code> → Developer mode →{" "}
-            <strong>Load unpacked</strong>
-          </li>
-          <li>
-            Select <code>packages/extension/dist</code>
-          </li>
-          <li>On a localhost page, use Entire screen or Select element</li>
-        </ol>
+        <Reveal>
+          <h2>Add to Chrome</h2>
+          <p className="sub">
+            Capture any localhost tab — load unpacked while we prepare the Web
+            Store listing.
+          </p>
+          <div className="cta-row">
+            <a className="btn btn-primary" href="#chrome-install">
+              Load unpacked guide
+            </a>
+            <a
+              className="btn btn-ghost"
+              href="https://github.com/theDeviser/capture-kit/tree/main/packages/extension"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Extension package
+            </a>
+          </div>
+          <ol className="chrome-steps" id="chrome-install">
+            <li>
+              Build: <code>pnpm --filter @canvaskit/extension build</code>
+            </li>
+            <li>
+              Open <code>chrome://extensions</code> → Developer mode →{" "}
+              <strong>Load unpacked</strong>
+            </li>
+            <li>
+              Select <code>packages/extension/dist</code>
+            </li>
+            <li>On a localhost page, use Entire screen or Select element</li>
+          </ol>
+        </Reveal>
       </section>
 
       <section className="section" id="trust">
-        <h2>Responsible use</h2>
-        <p className="sub">
-          Capture only pages you own or have permission to capture. Conversion is
-          provided by{" "}
-          <a
-            href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Figma Code to Canvas
-          </a>
-          ; Capture Kit is a proprietary orchestration product and does not claim
-          ownership of Figma’s engine. We never vendor <code>capture.js</code>.
-        </p>
+        <Reveal>
+          <p className="eyebrow">Trust</p>
+          <h2>Privacy & responsible use</h2>
+          <p className="sub">
+            Capture only pages you own or may capture. Vault payloads can contain
+            PII — local-first, no payload telemetry by default. See{" "}
+            <Link href="/privacy">Privacy</Link> and{" "}
+            <a
+              href="https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Figma Code to Canvas
+            </a>
+            . We never vendor <code>capture.js</code>.
+          </p>
+        </Reveal>
       </section>
+
+      <section className="section faq" id="faq">
+        <Reveal>
+          <p className="eyebrow">FAQ</p>
+          <h2>Good questions.</h2>
+          <div className="faq-list">
+            {FAQ.map((item, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={item.q} className="faq-item" data-open={open}>
+                  <button
+                    type="button"
+                    className="faq-q"
+                    aria-expanded={open}
+                    onClick={() => setOpenFaq(open ? -1 : i)}
+                  >
+                    {item.q}
+                    <ChevronDown size={18} />
+                  </button>
+                  {open ? <p className="faq-a">{item.a}</p> : null}
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
+      </section>
+
+      <SurfacesStrip id="platforms" />
 
       <section className="section cta-band" id="cta">
-        <h2>Start capturing into Figma</h2>
-        <p className="sub">
-          Try the live demo, then install the kit in your app.
-        </p>
-        <div className="cta-row">
-          <a className="btn btn-primary" href="#demo">
-            Live demo
-          </a>
-          <Link className="btn btn-ghost" href="/playground">
-            Playground
-          </Link>
-          <a className="btn btn-ghost" href="#chrome">
-            Add to Chrome
-          </a>
-        </div>
-      </section>
-
-      <section className="section" id="changelog">
-        <h2>Changelog</h2>
-        <p className="sub">Product updates</p>
-        <ul className="notice">
-          <li>
-            <strong>0.4.0</strong> — Phase 3: CLI (open/file/batch/skill/auth),
-            Cursor/Claude deeplinks, publish-ready packages, llms/robots.
-          </li>
-          <li>
-            <strong>0.3.0</strong> — Framework DX: Vite / Next / React helpers,
-            Alt+Shift+C, five stack guides.
-          </li>
-          <li>
-            <strong>0.2.0</strong> — Journey Clipboard Vault: multi-step Mode A
-            memory, paste-next / guided paste-all.
-          </li>
-          <li>
-            <strong>0.1.0</strong> — Core allowlist, picker, history; floating
-            capture UI; live demo with <code>force: true</code>.
-          </li>
-        </ul>
+        <Reveal>
+          <h2>Start capturing into Figma</h2>
+          <p className="sub">
+            Try the live demo, install the kit, or load the Chrome extension.
+          </p>
+          <div className="cta-row">
+            <a className="btn btn-primary" href="#demo">
+              Live demo
+            </a>
+            <Link className="btn btn-ghost" href="/playground">
+              Playground
+            </Link>
+            <a className="btn btn-ghost" href="#chrome">
+              Add to Chrome
+            </a>
+          </div>
+        </Reveal>
       </section>
 
       <footer className="footer">
         <span>© Capture Kit. All rights reserved.</span>
         <span>
-          Soft crawl policy:{" "}
-          <a href="/robots.md">robots.md</a> ·{" "}
+          <Link href="/privacy">Privacy</Link>
+          {" · "}
+          Soft crawl: <a href="/robots.md">robots.md</a> ·{" "}
           <a href="/llms.txt">llms.txt</a> (advisory — not DRM)
         </span>
         <span>

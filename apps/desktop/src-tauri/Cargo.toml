@@ -1,0 +1,21 @@
+[package]
+name = "canvaskit-desktop"
+version = "0.1.0"
+description = "Capture Kit Journey companion (Tauri scaffold)"
+authors = ["Capture Kit"]
+edition = "2021"
+
+[lib]
+name = "canvaskit_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"

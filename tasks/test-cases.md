@@ -42,3 +42,16 @@
 | P4-U3 | 4 | Walk state machine | unit | 2026-08-17 | pass | walk.test.ts |
 | P4-U4 | 4 | Storybook decorator mounts kit | unit | 2026-08-17 | pass | storybook |
 | J-compose | 4 | Composed multi-step paste editable in Figma | HITL | 2026-08-17 | **pending** | Human confirm |
+| UX-A1 | 5 | Wispr IA audit notes in design-slots.md | audit | 2026-08-17 | pass | hero/proof/how/surfaces/trust/FAQ/CTA |
+| UX-A2 | 5 | Pre-redesign gap list vs pain points | audit | 2026-08-17 | pass | tasks/design-slots.md |
+| UX-A3 | 5 | Design asset drop zones documented | audit | 2026-08-17 | pass | component inventory |
+| UX-L1 | 5 | Landing: hero brand + one H1 + CTA + full-bleed visual | Chrome | 2026-08-17 | pass | Capture Kit hero + canvas mock |
+| UX-L2 | 5 | Proof + how triad + surfaces + journey + FAQ | Chrome | 2026-08-17 | pass | snapshot sections present |
+| UX-L3 | 5 | Desktop + mobile viewport screenshots | Chrome | 2026-08-17 | pass | 1280 + 390 widths |
+| UX-L4 | 5 | FAB + agents + Chrome CTA + playground + llms/robots | Chrome | 2026-08-17 | pass | FAB + footer + 200 llms/robots |
+| UX-L5 | 5 | `/privacy` stub page | Chrome | 2026-08-17 | pass | local-first + docs link |
+| P5-U1 | 5 | Webpack + Astro thin packages tests/build | unit | 2026-08-17 | pass | vitest + tsup |
+| P5-D1 | 5 | Mac companion desktop Vite UI builds | build | 2026-08-17 | pass | apps/desktop dist |
+| P5-R1 | 5 | Full pnpm test + build + publish:dry | gate | 2026-08-17 | pass | Phase 5 |
+| P5-C1 | 5 | CLI --help + skill install --help | smoke | 2026-08-17 | pass | node dist/index.js |
+| P5-E1 | 5 | Extension dist still builds | build | 2026-08-17 | pass | packages/extension/dist |

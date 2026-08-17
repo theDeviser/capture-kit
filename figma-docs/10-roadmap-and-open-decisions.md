@@ -167,7 +167,7 @@ From master §17:
 
 | # | Decision | Primary owner doc |
 |---|----------|-------------------|
-| 6 | Journey Manager host for MVP: panel only vs companion desk app? | [11-journey-clipboard-vault.md](11-journey-clipboard-vault.md), [03](03-browser-extension.md), [02](02-npm-kit.md) |
+| 6 | Journey Manager host for MVP: panel only vs companion desk app? | **Working default (Phase 5):** npm/extension **panel now**; Mac companion = Tauri scaffold (`apps/desktop`). Owner: [11](11-journey-clipboard-vault.md), [03](03-browser-extension.md), [02](02-npm-kit.md) |
 | 7 | Place v1: paste-next only vs paste-all automation? | [11-journey-clipboard-vault.md](11-journey-clipboard-vault.md) |
 | 8 | Mode C payload refs vs Mode D Journey? | [07](07-architecture-and-api-contracts.md), [11](11-journey-clipboard-vault.md) |
 

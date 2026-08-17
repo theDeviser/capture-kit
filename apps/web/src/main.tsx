@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { initCapture, destroy } from "@canvaskit/capture";
 import { App } from "./App";
 import { Playground } from "./Playground";
+import { Privacy } from "./Privacy";
 import { usePathname } from "./router";
 import "./styles.css";
 
@@ -14,7 +15,9 @@ function Root() {
     return () => destroy();
   }, [path]);
 
-  return path === "/playground" ? <Playground /> : <App />;
+  if (path === "/playground") return <Playground />;
+  if (path === "/privacy") return <Privacy />;
+  return <App />;
 }
 
 createRoot(document.getElementById("root")!).render(

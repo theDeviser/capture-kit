@@ -3,7 +3,7 @@
 **Source of truth for shipped vs pending.** Update this file in the same commit as every implementation slice.  
 Roadmap OPEN index remains [`figma-docs/10-roadmap-and-open-decisions.md`](../figma-docs/10-roadmap-and-open-decisions.md). Phase board: [`phases.md`](phases.md).
 
-Last updated: 2026-08-17 (Phase 4 complete)
+Last updated: 2026-08-17 (Phase 5 complete)
 
 ---
 
@@ -18,14 +18,16 @@ Last updated: 2026-08-17 (Phase 4 complete)
 | Place path | **Paste-centric**; do not promise OS DnD onto Figma canvas as editable layers |
 | AI redesign | **Not MVP** ([figma-docs/06](../figma-docs/06-ai-redesign-layer.md)) |
 | Marketing type | Plus Jakarta Sans (not Inter / Syne / DM Sans) |
-| Marketing color | Teal/ink; no purple clone of capturekit.dev |
+| Marketing color | **Figma canvas gray + `#0D99FF`** (Phase 5); no purple clone of Wispr/capturekit.dev |
 | Agent icons | Inline SVG `currentColor`; no `filter: invert` |
 | Agent install | Cursor `cursor.com/link/prompt` + Claude `claude-cli://` + `npx @canvaskit/cli skill install` |
 | Crawl policy | Advisory `robots.txt` / `llms.txt` — honor system, not DRM |
 | Hotkey (#4) | **Closed by ship:** default `Alt+Shift+C` |
 | Vite vs Next (#5) | **Closed by ship:** both `@canvaskit/vite-plugin` and `@canvaskit/next` |
+| Webpack / Astro | **Closed by ship (thin):** `@canvaskit/webpack-plugin`, `@canvaskit/astro` |
 | Extension conversion (#1) | **Strategy A primary; Strategy B = fetch+inline fallback** (still Figma CDN) |
 | Vault place (#7) | Paste-next + guided paste-all + experimental Compose & copy once |
+| Journey Manager host (#6) | **Panel now** (npm/extension); **Mac companion** = Phase 5 Tauri scaffold |
 | Monorepo installer | pnpm; packages target **npm registry** (users may use npm or pnpm) |
 | License | Proprietary / UNLICENSED |
 
@@ -63,16 +65,12 @@ Last updated: 2026-08-17 (Phase 4 complete)
 - Guided auto-walk: `canvaskit walk` → Mode A into page journey vault
 - Tests: REG-*, compose, walk, loadScript B, storybook unit
 
----
-
-## Pending — Phase 4 batch
-
-- [x] Regression gate REG-*
-- [x] Compose-one-clipboard
-- [x] `@canvaskit/storybook`
-- [x] Strategy B fallback (A-primary)
-- [x] Guided auto-walk
-- [x] Document deferred items; merge
+### Phase 5 — Launch readiness
+- Chrome audit + [`design-slots.md`](design-slots.md)
+- Marketing redesign: Wispr IA × Figma canvas theme + Framer Motion; `/privacy` stub
+- Thin `@canvaskit/webpack-plugin` + `@canvaskit/astro`
+- Mac companion scaffold: `apps/desktop` (Vite UI + Tauri config stub)
+- Decision #6 closed: panel host now + Mac coach scaffold
 
 ---
 
@@ -84,16 +82,15 @@ Last updated: 2026-08-17 (Phase 4 complete)
 | HITL J-compose — multi-frame editability of composed paste | Human confirm in Figma |
 | Live `npm publish` / package rename | HITL after brand (#2) |
 | Figma OAuth app registration | HITL / docs OPEN |
-| Chrome Web Store + privacy policy | Deferred |
-| Journey Manager host (#6) | OPEN — panel vs companion |
+| Chrome Web Store listing | Deferred (privacy stub shipped for prep) |
 | Figma plugin OS canvas DnD | **Deferred — product constraint** (paste-centric) |
 | Cloud / team vault | **Deferred — local-first** |
 | AI redesign layer | **Out of scope** |
 | Unattended Accessibility paste-all | **Deferred — fragile** |
 | Invented Figma MCP blob import | **Never** |
-| Webpack / Astro plugins | OPEN in docs |
 | Capture FAB visual redesign | Deferred |
 | True alternate serializer (non–capture.js) | Research deferred; B today = CDN inject via fetch |
+| Full Mac App Store / tray polish | Roadmap after Tauri + rustup on build machine |
 
 ---
 
@@ -104,18 +101,22 @@ Last updated: 2026-08-17 (Phase 4 complete)
 | `@canvaskit/core` | Shared primitives | yes |
 | `@canvaskit/capture` | npm FAB kit | yes |
 | `@canvaskit/vite-plugin` | Vite inject | yes |
+| `@canvaskit/webpack-plugin` | Webpack inject (thin) | yes |
+| `@canvaskit/astro` | Astro integration (thin) | yes |
 | `@canvaskit/react` | React helpers | yes |
 | `@canvaskit/next` | Next helpers | yes |
 | `@canvaskit/cli` | CLI | yes |
 | `@canvaskit/storybook` | Storybook addon | yes |
 | `@canvaskit/extension` | Chrome MV3 | private |
 | `@canvaskit/web` | Marketing | private |
+| `@canvaskit/desktop` | Mac companion UI | private |
 
 ---
 
 ## Surfaces
 
-- Marketing: `apps/web` — landing, playground, agent buttons, Chrome CTA, llms/robots
+- Marketing: `apps/web` — Wispr-IA landing, privacy, playground, agent buttons, Chrome CTA, llms/robots
 - Skills: `skills/cursor`, `skills/claude` (+ CLI bundle)
 - Extension: `packages/extension/dist` load-unpacked
 - Storybook: `@canvaskit/storybook/preview` decorators
+- Desktop: `apps/desktop` Journey coach (Vite; Tauri when Rust available)

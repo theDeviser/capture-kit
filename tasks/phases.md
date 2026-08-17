@@ -13,6 +13,7 @@ Journey vault: [`figma-docs/11-journey-clipboard-vault.md`](../figma-docs/11-jou
 | **2** | Anywhere capture (extension) | **complete** | Picker + history + Add to Chrome CTA |
 | **3** | Agents & batch (CLI + skills) | **complete** | CLI + deeplinks + publish-ready; OAuth app HITL |
 | **4** | Fidelity & power | **complete** | Compose + Storybook + B fallback + walk; DnD/cloud deferred |
+| **5** | Launch readiness | **complete** | Wispr-IA landing + Figma theme; privacy stub; Webpack/Astro; Mac companion scaffold |
 
 ## Orchestration intensity
 
