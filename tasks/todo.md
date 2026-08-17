@@ -1,16 +1,14 @@
-# Current todo — feature/phase-4-fidelity
+# Current todo — feature/phase-5-launch
 
 ## Checklist
 
-- [x] tasks/inventory.md + decisions freeze
-- [x] Regression REG-*
-- [x] Compose-one-clipboard
-- [x] Storybook addon
-- [x] Strategy B fallback
-- [x] Guided auto-walk
-- [x] Deferred docs + verify + merge
+- [x] Chrome audit Wispr + site → design-slots.md + UX-*
+- [x] Landing Wispr IA × Figma theme + Framer Motion; Chrome verify
+- [x] Phase 5 board/inventory; #6 panel+Mac; privacy; Webpack/Astro
+- [x] Mac companion Tauri scaffold (`apps/desktop`)
+- [x] Full touchpoint tests + merge main
 
 ## Review
 
-- Phase 4 fidelity shipped; DnD/cloud/AI remain known-deferred in inventory.
-- HITL: J8 + J-compose Figma editability.
+- Phase 5 launch readiness shipped. Native Tauri binary needs rustup later.
+- Still deferred/HITL: brand+publish, Web Store, J8/J-compose, cloud, DnD, AI.
