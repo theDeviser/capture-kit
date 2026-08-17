@@ -20,13 +20,15 @@ Living backlog. Check off when merged; do not invent scope beyond [`figma-docs/`
 - [x] Landing redesign v2
 - [x] `/playground` multi-page demo
 - [x] Cursor + Claude SVG agent icons
+- [x] Plus Jakarta Sans; theme-grounded agent/framework icons; Add to Chrome CTA
 
 ## Phase 2 — Anywhere capture
 
 - [x] Chrome MV3 extension scaffold (Strategy A inject)
-- [ ] Deep-link “Add to Chrome” from docs
-- [ ] Shared history schema with kit
-- [ ] Element picker parity + Journey host decision
+- [x] Element picker parity with npm kit
+- [x] Shared history schema (`HistoryRecord` / `canvaskit:capture-history` in `chrome.storage.local`)
+- [x] Marketing “Add to Chrome” CTA (load-unpacked until Web Store URL)
+- [ ] Journey Manager host decision
 - [ ] Web Store listing + privacy policy
 
 ## Phase 3 — Agents & batch

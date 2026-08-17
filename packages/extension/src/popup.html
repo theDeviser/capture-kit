@@ -8,7 +8,7 @@
         font: 13px/1.4 system-ui, sans-serif;
         margin: 0;
         padding: 12px;
-        width: 220px;
+        width: 260px;
         color: #161411;
         background: #f4f2ec;
       }
@@ -41,15 +41,51 @@
         font-size: 11px;
         color: #5c574e;
         min-height: 1.2em;
+        margin-bottom: 8px;
+      }
+      h2 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5c574e;
+        margin: 10px 0 6px;
+      }
+      #history {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 140px;
+        overflow: auto;
+      }
+      #history li {
+        font-size: 11px;
+        padding: 6px 0;
+        border-top: 1px solid #e4dfd4;
+        color: #5c574e;
+      }
+      #history li strong {
+        display: block;
+        color: #161411;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #history:empty::after {
+        content: "No captures yet";
+        font-size: 11px;
+        color: #8a8478;
       }
     </style>
   </head>
   <body>
     <h1>Capture Kit</h1>
-    <p>Strategy A scaffold — inject Figma capture on the active tab.</p>
+    <p>Capture the active tab into editable Figma (Code to Canvas).</p>
     <button type="button" id="entire">Entire screen</button>
     <button type="button" id="select" class="secondary">Select element</button>
     <p class="status" id="status"></p>
+    <h2>Recent</h2>
+    <ul id="history"></ul>
     <script type="module" src="./popup.js"></script>
   </body>
 </html>

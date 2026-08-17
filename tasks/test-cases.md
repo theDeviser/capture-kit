@@ -24,3 +24,8 @@
 | MKT-C1 | mkt | Landing v2: hero brand, no Sparkles, agent SVG icons | Chrome | 2026-08-17 | pass | brand + icons + FAB |
 | MKT-C2 | mkt | `/playground` Checkout surface + FAB | Chrome | 2026-08-17 | pass | Screen B · journey dest |
 | EXT-B1 | 2 | Extension dist builds (load unpacked) | build | 2026-08-17 | pass | packages/extension/dist |
+| MKT-C3 | mkt | Fonts are Plus Jakarta Sans; no Syne/DM Sans | Chrome | 2026-08-17 | pass | body + hero-brand |
+| MKT-C4 | mkt | Agent buttons: inline SVG, no invert; Cursor dark / Claude rust | Chrome | 2026-08-17 | pass | filter none; cream icons |
+| MKT-C5 | mkt | Integrations show Next/Vite/React/Vue/Remix (+ Cursor/Claude/Figma) | Chrome | 2026-08-17 | pass | 8 chips with SVG |
+| MKT-C6 | mkt | Homepage + `/playground` FAB still mount | Chrome | 2026-08-17 | pass | data-h2d-ignore + kit root |
+| EXT-C1 | 2 | Extension build; picker + history in content; Entire screen path | build+code | 2026-08-17 | pass | dist + startElementPicker; load-unpacked HITL for live inject |

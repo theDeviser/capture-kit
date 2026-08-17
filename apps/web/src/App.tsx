@@ -9,7 +9,25 @@ import {
 import { PACKAGE_NAME } from "@canvaskit/capture";
 import { AGENT_PROMPT, AgentInstallButtons } from "./AgentInstallButtons";
 import { HeroJourneyMock } from "./HeroJourneyMock";
+import {
+  ClaudeIcon,
+  CursorIcon,
+  FigmaIcon,
+  NextjsIcon,
+  ReactIcon,
+  RemixIcon,
+  ViteIcon,
+  VueIcon,
+} from "./icons";
 import { Link } from "./router";
+
+const INSTALL_TABS: { name: string; icon: typeof NextjsIcon | null }[] = [
+  { name: "Next", icon: NextjsIcon },
+  { name: "Vite React", icon: ViteIcon },
+  { name: "Remix", icon: RemixIcon },
+  { name: "Vue", icon: VueIcon },
+  { name: "Plain HTML", icon: null },
+];
 
 const INSTALL: Record<string, string> = {
   Next: `// next.config.ts
@@ -108,8 +126,8 @@ export function App() {
             <Link className="btn btn-ghost" href="/playground">
               Multi-page playground
             </Link>
-            <a className="btn btn-ghost" href="#install">
-              Install {PACKAGE_NAME}
+            <a className="btn btn-ghost" href="#chrome">
+              Add to Chrome
             </a>
           </div>
           <AgentInstallButtons compact />
@@ -222,7 +240,7 @@ export function App() {
           Default hotkey: <code>Alt+Shift+C</code>.
         </p>
         <div className="tabs" role="tablist" aria-label="Framework">
-          {Object.keys(INSTALL).map((name) => (
+          {INSTALL_TABS.map(({ name, icon: Icon }) => (
             <button
               key={name}
               type="button"
@@ -231,6 +249,7 @@ export function App() {
               aria-selected={tab === name}
               onClick={() => setTab(name)}
             >
+              {Icon ? <Icon size={14} className="tab-icon" /> : null}
               {name}
             </button>
           ))}
@@ -291,18 +310,67 @@ export function App() {
 
       <section className="section" id="integrations">
         <h2>Works with your stack</h2>
-        <p className="sub">Agents and design tools you already use.</p>
+        <p className="sub">Agents, frameworks, and design tools you already use.</p>
         <ul className="integ-row">
           <li>
-            <img src="/icons/cursor.svg" alt="" width={18} height={18} /> Cursor
+            <CursorIcon size={18} /> Cursor
           </li>
           <li>
-            <img src="/icons/claude.svg" alt="" width={18} height={18} /> Claude
-            Code
+            <ClaudeIcon size={18} /> Claude Code
           </li>
-          <li>Figma Code to Canvas</li>
-          <li>Vite · Next · Remix · Vue</li>
+          <li>
+            <FigmaIcon size={18} /> Figma
+          </li>
+          <li>
+            <NextjsIcon size={18} /> Next.js
+          </li>
+          <li>
+            <ViteIcon size={18} /> Vite
+          </li>
+          <li>
+            <ReactIcon size={18} /> React
+          </li>
+          <li>
+            <VueIcon size={18} /> Vue
+          </li>
+          <li>
+            <RemixIcon size={18} /> Remix
+          </li>
         </ul>
+      </section>
+
+      <section className="section" id="chrome">
+        <h2>Add to Chrome</h2>
+        <p className="sub">
+          Capture any localhost tab into Figma — load the unpacked extension while
+          we prepare the Web Store listing.
+        </p>
+        <div className="cta-row">
+          <a className="btn btn-primary" href="#chrome-install">
+            Load unpacked guide
+          </a>
+          <a
+            className="btn btn-ghost"
+            href="https://github.com/theDeviser/capture-kit/tree/main/packages/extension"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Extension package
+          </a>
+        </div>
+        <ol className="chrome-steps" id="chrome-install">
+          <li>
+            Build: <code>pnpm --filter @canvaskit/extension build</code>
+          </li>
+          <li>
+            Open <code>chrome://extensions</code> → Developer mode →{" "}
+            <strong>Load unpacked</strong>
+          </li>
+          <li>
+            Select <code>packages/extension/dist</code>
+          </li>
+          <li>On a localhost page, use Entire screen or Select element</li>
+        </ol>
       </section>
 
       <section className="section" id="trust">
@@ -334,6 +402,9 @@ export function App() {
           <Link className="btn btn-ghost" href="/playground">
             Playground
           </Link>
+          <a className="btn btn-ghost" href="#chrome">
+            Add to Chrome
+          </a>
         </div>
       </section>
 

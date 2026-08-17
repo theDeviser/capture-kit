@@ -1,10 +1,13 @@
-# Current todo — feature/marketing-landing-v2
+# Current todo — feature/phase-2-extension
 
 ## Checklist
 
-- [x] Journey paste-next honest copy + backlog compose-one
-- [x] cursor.svg + claude.svg + AgentInstallButtons; no Sparkles
-- [x] `/playground` multi-page demo
-- [x] Landing redesign v2
-- [x] Phase 2 extension scaffold
-- [x] Chrome verify + merge
+- [x] Plus Jakarta Sans (replace Syne/DM Sans)
+- [x] Theme-grounded Cursor/Claude + framework icons; no invert filter
+- [x] Extension picker + chrome.storage history + Add to Chrome CTA
+- [x] Chrome MKT-C3–C6 + EXT-C1; test-cases; merge main
+
+## Review
+
+- Fonts/icons/CTA on marketing; extension deepen on `feature/phase-2-extension`.
+- Chrome: Jakarta fonts; agent SVG no invert; integ icons; FAB; extension dist with picker/history.

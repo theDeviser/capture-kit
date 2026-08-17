@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { PACKAGE_NAME } from "@canvaskit/capture";
+import { ClaudeIcon, CursorIcon } from "./icons";
 
 export const AGENT_PROMPT = `Install ${PACKAGE_NAME} as a devDependency.
 Add: import '${PACKAGE_NAME}/auto' to the app entry (dev only),
@@ -76,7 +77,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
           onClick={() => void onCursor()}
           aria-haspopup="dialog"
         >
-          <img src="/icons/cursor.svg" alt="" width={16} height={16} className="agent-btn-icon" />
+          <CursorIcon size={16} className="agent-btn-icon" />
           <span>Add to Cursor</span>
         </button>
         <button
@@ -85,7 +86,7 @@ export function AgentInstallButtons({ compact = false }: Props) {
           onClick={() => void onClaude()}
           aria-haspopup="dialog"
         >
-          <img src="/icons/claude.svg" alt="" width={16} height={16} className="agent-btn-icon" />
+          <ClaudeIcon size={16} className="agent-btn-icon" />
           <span>Add to Claude Code</span>
         </button>
       </div>
